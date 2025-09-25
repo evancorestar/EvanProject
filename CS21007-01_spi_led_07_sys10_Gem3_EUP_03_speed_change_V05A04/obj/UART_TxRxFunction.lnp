@@ -1,0 +1,20 @@
+--cpu=Cortex-M4.fp.sp
+".\obj\system_m451series.o"
+".\obj\startup_m451series.o"
+".\obj\___main.o"
+".\obj\clk.o"
+".\obj\retarget.o"
+".\obj\sys.o"
+".\obj\uart.o"
+".\obj\spi.o"
+".\obj\cs_pc_test_startup.o"
+".\obj\cs_cpureg_test_runtime.o"
+".\obj\cs_cpureg_test_startup.o"
+".\obj\cs_ram_machc_wom_test_runtime.o"
+".\obj\cs_ram_machc_wom_test_startup.o"
+".\obj\cs_ram_machx_wom_test_runtime.o"
+".\obj\cs_ram_machx_wom_test_startup.o"
+--library_type=microlib --strict --scatter ".\obj\UART_TxRxFunction.sct"
+--map --first='startup_M451series.o(RESET)' --datacompressor=off --info=inline --entry Reset_Handler --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\lst\UART_TxRxFunction.map" -o .\obj\UART_TxRxFunction.axf

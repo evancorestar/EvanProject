@@ -1,0 +1,6 @@
+---- avg_watts Matches (5 in 3 files) ----
+CS_GEM3_Sys.C (src):	Gem3.WorkoutData[i2++]=avg_watts; 					
+CS_GEM3_Sys.C (src):	Gem3.WorkoutData[i2++]=avg_watts>>8;		
+CS_Main_Sub.c (src):avg_watts=0;
+CS_Main_Sub.c (src):		avg_watts=avg_watt_sum/avg_rpm_cnt;
+CS_RAM.c (src):uInt avg_watts;		// unit 0.1

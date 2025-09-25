@@ -1,0 +1,1850 @@
+Component: ARM Compiler 5.06 update 6 (build 750) Tool: armlink [4d35ed]
+
+==============================================================================
+
+Small function inlining results
+
+Inlined total of 0 calls.
+
+==============================================================================
+
+Section Cross References
+
+    system_m451series.o(.text) refers to system_m451series.o(.data) for PllClock
+    startup_m451series.o(RESET) refers to startup_m451series.o(STACK) for __initial_sp
+    startup_m451series.o(RESET) refers to startup_m451series.o(.text) for Reset_Handler
+    startup_m451series.o(RESET) refers to retarget.o(.emb_text) for HardFault_Handler
+    startup_m451series.o(RESET) refers to ___main.o(.text) for SysTick_Handler
+    startup_m451series.o(.text) refers to system_m451series.o(.text) for SystemInit
+    startup_m451series.o(.text) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    ___main.o(.text) refers to memseta.o(.text) for __aeabi_memclr
+    ___main.o(.text) refers to memcpya.o(.text) for __aeabi_memcpy
+    ___main.o(.text) refers to ___main.o(.bss) for _m_gem3
+    ___main.o(.text) refers to ___main.o(.data) for Gem3_sds_rx_len
+    ___main.o(.text) refers to ___main.o(.constdata) for TStr__BTDeviceName
+    ___main.o(.text) refers to sys.o(.text) for SYS_ResetChip
+    ___main.o(.text) refers to memcmp.o(.text) for memcmp
+    ___main.o(.text) refers to spi.o(.text) for SPI_DisableInt
+    ___main.o(.text) refers to clk.o(.text) for CLK_EnableSysTick
+    ___main.o(.text) refers to uart.o(.text) for UART_Open
+    ___main.o(.text) refers to system_m451series.o(.text) for SystemCoreClockUpdate
+    clk.o(.text) refers to system_m451series.o(.text) for SystemCoreClockUpdate
+    clk.o(.text) refers to system_m451series.o(.data) for SystemCoreClock
+    retarget.o(.emb_text) refers to retarget.o(.text) for Hard_Fault_Handler
+    retarget.o(.text) refers to printf5.o(i.__0printf$5) for __2printf
+    retarget.o(.text) refers to retarget.o(.emb_text) for SH_DoCommand
+    retarget.o(.text) refers to retarget.o(.data) for g_buf_len
+    retarget.o(.text) refers to retarget.o(.bss) for g_buf
+    uart.o(.text) refers to uart.o(.constdata) for .constdata
+    spi.o(.text) refers to clk.o(.text) for CLK_GetHCLKFreq
+    cs_pc_test_startup.o(.text) refers to cs_pc_test_startup.o(pc_test_1) for pc_test_return1
+    cs_pc_test_startup.o(.text) refers to cs_pc_test_startup.o(pc_test_2) for pc_test_return2
+    cs_cpureg_test_runtime.o(.text) refers to ___main.o(.data) for CPUTestPass
+    cs_cpureg_test_startup.o(.text) refers to ___main.o(.data) for CPUTestPass
+    cs_ram_machc_wom_test_runtime.o(.text) refers to cs_ram_machc_wom_test_startup.o(.text) for IEC60730_FullRamMarchC_WOM
+    cs_ram_machc_wom_test_startup.o(.text) refers to ___main.o(.data) for RAMStartAddr
+    cs_ram_machx_wom_test_runtime.o(.text) refers to ___main.o(.data) for safety_test2_RAM_start_addr
+    cs_ram_machx_wom_test_startup.o(.text) refers to ___main.o(.data) for RAMStartAddr
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry8b.o(.ARM.Collect$$$$0000000A) for _main_cpp_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry9a.o(.ARM.Collect$$$$0000000B) for _main_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry5.o(.ARM.Collect$$$$00000004) for _main_scatterload
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
+    printfb.o(i.__0fprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0fprintf$bare) refers to retarget.o(.text) for fputc
+    printfb.o(i.__0printf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0printf$bare) refers to retarget.o(.text) for fputc
+    printfb.o(i.__0printf$bare) refers to retarget.o(.data) for __stdout
+    printfb.o(i.__0snprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0snprintf$bare) refers to printfb.o(i._snputc) for _snputc
+    printfb.o(i.__0sprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0sprintf$bare) refers to printfb.o(i._sputc) for _sputc
+    printfb.o(i.__0vfprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vfprintf$bare) refers to retarget.o(.text) for fputc
+    printfb.o(i.__0vprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vprintf$bare) refers to retarget.o(.text) for fputc
+    printfb.o(i.__0vprintf$bare) refers to retarget.o(.data) for __stdout
+    printfb.o(i.__0vsnprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vsnprintf$bare) refers to printfb.o(i._snputc) for _snputc
+    printfb.o(i.__0vsprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vsprintf$bare) refers to printfb.o(i._sputc) for _sputc
+    printf0.o(i.__0fprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0fprintf$0) refers to retarget.o(.text) for fputc
+    printf0.o(i.__0printf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0printf$0) refers to retarget.o(.text) for fputc
+    printf0.o(i.__0printf$0) refers to retarget.o(.data) for __stdout
+    printf0.o(i.__0snprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0snprintf$0) refers to printf0.o(i._snputc) for _snputc
+    printf0.o(i.__0sprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0sprintf$0) refers to printf0.o(i._sputc) for _sputc
+    printf0.o(i.__0vfprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vfprintf$0) refers to retarget.o(.text) for fputc
+    printf0.o(i.__0vprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vprintf$0) refers to retarget.o(.text) for fputc
+    printf0.o(i.__0vprintf$0) refers to retarget.o(.data) for __stdout
+    printf0.o(i.__0vsnprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vsnprintf$0) refers to printf0.o(i._snputc) for _snputc
+    printf0.o(i.__0vsprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vsprintf$0) refers to printf0.o(i._sputc) for _sputc
+    printf1.o(i.__0fprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0fprintf$1) refers to retarget.o(.text) for fputc
+    printf1.o(i.__0printf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0printf$1) refers to retarget.o(.text) for fputc
+    printf1.o(i.__0printf$1) refers to retarget.o(.data) for __stdout
+    printf1.o(i.__0snprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0snprintf$1) refers to printf1.o(i._snputc) for _snputc
+    printf1.o(i.__0sprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0sprintf$1) refers to printf1.o(i._sputc) for _sputc
+    printf1.o(i.__0vfprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vfprintf$1) refers to retarget.o(.text) for fputc
+    printf1.o(i.__0vprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vprintf$1) refers to retarget.o(.text) for fputc
+    printf1.o(i.__0vprintf$1) refers to retarget.o(.data) for __stdout
+    printf1.o(i.__0vsnprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vsnprintf$1) refers to printf1.o(i._snputc) for _snputc
+    printf1.o(i.__0vsprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vsprintf$1) refers to printf1.o(i._sputc) for _sputc
+    printf1.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf2.o(i.__0fprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0fprintf$2) refers to retarget.o(.text) for fputc
+    printf2.o(i.__0printf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0printf$2) refers to retarget.o(.text) for fputc
+    printf2.o(i.__0printf$2) refers to retarget.o(.data) for __stdout
+    printf2.o(i.__0snprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0snprintf$2) refers to printf2.o(i._snputc) for _snputc
+    printf2.o(i.__0sprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0sprintf$2) refers to printf2.o(i._sputc) for _sputc
+    printf2.o(i.__0vfprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vfprintf$2) refers to retarget.o(.text) for fputc
+    printf2.o(i.__0vprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vprintf$2) refers to retarget.o(.text) for fputc
+    printf2.o(i.__0vprintf$2) refers to retarget.o(.data) for __stdout
+    printf2.o(i.__0vsnprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vsnprintf$2) refers to printf2.o(i._snputc) for _snputc
+    printf2.o(i.__0vsprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vsprintf$2) refers to printf2.o(i._sputc) for _sputc
+    printf3.o(i.__0fprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0fprintf$3) refers to retarget.o(.text) for fputc
+    printf3.o(i.__0printf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0printf$3) refers to retarget.o(.text) for fputc
+    printf3.o(i.__0printf$3) refers to retarget.o(.data) for __stdout
+    printf3.o(i.__0snprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0snprintf$3) refers to printf3.o(i._snputc) for _snputc
+    printf3.o(i.__0sprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0sprintf$3) refers to printf3.o(i._sputc) for _sputc
+    printf3.o(i.__0vfprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vfprintf$3) refers to retarget.o(.text) for fputc
+    printf3.o(i.__0vprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vprintf$3) refers to retarget.o(.text) for fputc
+    printf3.o(i.__0vprintf$3) refers to retarget.o(.data) for __stdout
+    printf3.o(i.__0vsnprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vsnprintf$3) refers to printf3.o(i._snputc) for _snputc
+    printf3.o(i.__0vsprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vsprintf$3) refers to printf3.o(i._sputc) for _sputc
+    printf3.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf4.o(i.__0fprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0fprintf$4) refers to retarget.o(.text) for fputc
+    printf4.o(i.__0printf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0printf$4) refers to retarget.o(.text) for fputc
+    printf4.o(i.__0printf$4) refers to retarget.o(.data) for __stdout
+    printf4.o(i.__0snprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0snprintf$4) refers to printf4.o(i._snputc) for _snputc
+    printf4.o(i.__0sprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0sprintf$4) refers to printf4.o(i._sputc) for _sputc
+    printf4.o(i.__0vfprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vfprintf$4) refers to retarget.o(.text) for fputc
+    printf4.o(i.__0vprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vprintf$4) refers to retarget.o(.text) for fputc
+    printf4.o(i.__0vprintf$4) refers to retarget.o(.data) for __stdout
+    printf4.o(i.__0vsnprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vsnprintf$4) refers to printf4.o(i._snputc) for _snputc
+    printf4.o(i.__0vsprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vsprintf$4) refers to printf4.o(i._sputc) for _sputc
+    printf4.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf5.o(i.__0fprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0fprintf$5) refers to retarget.o(.text) for fputc
+    printf5.o(i.__0printf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0printf$5) refers to retarget.o(.text) for fputc
+    printf5.o(i.__0printf$5) refers to retarget.o(.data) for __stdout
+    printf5.o(i.__0snprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0snprintf$5) refers to printf5.o(i._snputc) for _snputc
+    printf5.o(i.__0sprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0sprintf$5) refers to printf5.o(i._sputc) for _sputc
+    printf5.o(i.__0vfprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vfprintf$5) refers to retarget.o(.text) for fputc
+    printf5.o(i.__0vprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vprintf$5) refers to retarget.o(.text) for fputc
+    printf5.o(i.__0vprintf$5) refers to retarget.o(.data) for __stdout
+    printf5.o(i.__0vsnprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vsnprintf$5) refers to printf5.o(i._snputc) for _snputc
+    printf5.o(i.__0vsprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vsprintf$5) refers to printf5.o(i._sputc) for _sputc
+    printf5.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf6.o(i.__0fprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0fprintf$6) refers to retarget.o(.text) for fputc
+    printf6.o(i.__0printf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0printf$6) refers to retarget.o(.text) for fputc
+    printf6.o(i.__0printf$6) refers to retarget.o(.data) for __stdout
+    printf6.o(i.__0snprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0snprintf$6) refers to printf6.o(i._snputc) for _snputc
+    printf6.o(i.__0sprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0sprintf$6) refers to printf6.o(i._sputc) for _sputc
+    printf6.o(i.__0vfprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vfprintf$6) refers to retarget.o(.text) for fputc
+    printf6.o(i.__0vprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vprintf$6) refers to retarget.o(.text) for fputc
+    printf6.o(i.__0vprintf$6) refers to retarget.o(.data) for __stdout
+    printf6.o(i.__0vsnprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vsnprintf$6) refers to printf6.o(i._snputc) for _snputc
+    printf6.o(i.__0vsprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vsprintf$6) refers to printf6.o(i._sputc) for _sputc
+    printf6.o(i._printf_core) refers to printf6.o(i._printf_pre_padding) for _printf_pre_padding
+    printf6.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf6.o(i._printf_core) refers to printf6.o(i._printf_post_padding) for _printf_post_padding
+    printf7.o(i.__0fprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0fprintf$7) refers to retarget.o(.text) for fputc
+    printf7.o(i.__0printf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0printf$7) refers to retarget.o(.text) for fputc
+    printf7.o(i.__0printf$7) refers to retarget.o(.data) for __stdout
+    printf7.o(i.__0snprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0snprintf$7) refers to printf7.o(i._snputc) for _snputc
+    printf7.o(i.__0sprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0sprintf$7) refers to printf7.o(i._sputc) for _sputc
+    printf7.o(i.__0vfprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vfprintf$7) refers to retarget.o(.text) for fputc
+    printf7.o(i.__0vprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vprintf$7) refers to retarget.o(.text) for fputc
+    printf7.o(i.__0vprintf$7) refers to retarget.o(.data) for __stdout
+    printf7.o(i.__0vsnprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vsnprintf$7) refers to printf7.o(i._snputc) for _snputc
+    printf7.o(i.__0vsprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vsprintf$7) refers to printf7.o(i._sputc) for _sputc
+    printf7.o(i._printf_core) refers to printf7.o(i._printf_pre_padding) for _printf_pre_padding
+    printf7.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf7.o(i._printf_core) refers to printf7.o(i._printf_post_padding) for _printf_post_padding
+    printf8.o(i.__0fprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0fprintf$8) refers to retarget.o(.text) for fputc
+    printf8.o(i.__0printf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0printf$8) refers to retarget.o(.text) for fputc
+    printf8.o(i.__0printf$8) refers to retarget.o(.data) for __stdout
+    printf8.o(i.__0snprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0snprintf$8) refers to printf8.o(i._snputc) for _snputc
+    printf8.o(i.__0sprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0sprintf$8) refers to printf8.o(i._sputc) for _sputc
+    printf8.o(i.__0vfprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vfprintf$8) refers to retarget.o(.text) for fputc
+    printf8.o(i.__0vprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vprintf$8) refers to retarget.o(.text) for fputc
+    printf8.o(i.__0vprintf$8) refers to retarget.o(.data) for __stdout
+    printf8.o(i.__0vsnprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vsnprintf$8) refers to printf8.o(i._snputc) for _snputc
+    printf8.o(i.__0vsprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vsprintf$8) refers to printf8.o(i._sputc) for _sputc
+    printf8.o(i._printf_core) refers to printf8.o(i._printf_pre_padding) for _printf_pre_padding
+    printf8.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf8.o(i._printf_core) refers to printf8.o(i._printf_post_padding) for _printf_post_padding
+    printfa.o(i.__0fprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0fprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0fprintf) refers to retarget.o(.text) for fputc
+    printfa.o(i.__0printf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0printf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0printf) refers to retarget.o(.text) for fputc
+    printfa.o(i.__0printf) refers to retarget.o(.data) for __stdout
+    printfa.o(i.__0snprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0snprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0snprintf) refers to printfa.o(i._snputc) for _snputc
+    printfa.o(i.__0sprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0sprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0sprintf) refers to printfa.o(i._sputc) for _sputc
+    printfa.o(i.__0vfprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vfprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vfprintf) refers to retarget.o(.text) for fputc
+    printfa.o(i.__0vprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vprintf) refers to retarget.o(.text) for fputc
+    printfa.o(i.__0vprintf) refers to retarget.o(.data) for __stdout
+    printfa.o(i.__0vsnprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vsnprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vsnprintf) refers to printfa.o(i._snputc) for _snputc
+    printfa.o(i.__0vsprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vsprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vsprintf) refers to printfa.o(i._sputc) for _sputc
+    printfa.o(i._fp_digits) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._fp_digits) refers to dmul.o(.text) for __aeabi_dmul
+    printfa.o(i._fp_digits) refers to ddiv.o(.text) for __aeabi_ddiv
+    printfa.o(i._fp_digits) refers to cdrcmple.o(.text) for __aeabi_cdrcmple
+    printfa.o(i._fp_digits) refers to dadd.o(.text) for __aeabi_dadd
+    printfa.o(i._fp_digits) refers to dfixul.o(.text) for __aeabi_d2ulz
+    printfa.o(i._fp_digits) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printfa.o(i._printf_core) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._printf_core) refers to printfa.o(i._printf_pre_padding) for _printf_pre_padding
+    printfa.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printfa.o(i._printf_core) refers to printfa.o(i._printf_post_padding) for _printf_post_padding
+    printfa.o(i._printf_core) refers to printfa.o(i._fp_digits) for _fp_digits
+    printfa.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printfa.o(i._printf_post_padding) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._printf_pre_padding) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._snputc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._sputc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
+    entry2.o(.ARM.Collect$$$$00002712) refers to startup_m451series.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to startup_m451series.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
+    entry9a.o(.ARM.Collect$$$$0000000B) refers to ___main.o(.text) for main
+    entry9b.o(.ARM.Collect$$$$0000000C) refers to ___main.o(.text) for main
+    uldiv.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    uldiv.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    dadd.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    dadd.o(.text) refers to llsshr.o(.text) for __aeabi_lasr
+    dadd.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    dmul.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    ddiv.o(.text) refers to depilogue.o(.text) for _double_round
+    dfixul.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    dfixul.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+    depilogue.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    depilogue.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing system_m451series.o(.rev16_text), (4 bytes).
+    Removing system_m451series.o(.revsh_text), (4 bytes).
+    Removing startup_m451series.o(HEAP), (0 bytes).
+    Removing ___main.o(.rev16_text), (4 bytes).
+    Removing ___main.o(.revsh_text), (4 bytes).
+    Removing ___main.o(.emb_text), (20 bytes).
+    Removing clk.o(.rev16_text), (4 bytes).
+    Removing clk.o(.revsh_text), (4 bytes).
+    Removing retarget.o(.rev16_text), (4 bytes).
+    Removing retarget.o(.revsh_text), (4 bytes).
+    Removing sys.o(.rev16_text), (4 bytes).
+    Removing sys.o(.revsh_text), (4 bytes).
+    Removing uart.o(.rev16_text), (4 bytes).
+    Removing uart.o(.revsh_text), (4 bytes).
+    Removing spi.o(.rev16_text), (4 bytes).
+    Removing spi.o(.revsh_text), (4 bytes).
+    Removing cs_pc_test_startup.o(.text), (40 bytes).
+    Removing cs_pc_test_startup.o(pc_test_1), (8 bytes).
+    Removing cs_pc_test_startup.o(pc_test_2), (6 bytes).
+    Removing cs_cpureg_test_runtime.o(.text), (268 bytes).
+    Removing cs_cpureg_test_startup.o(.text), (408 bytes).
+    Removing cs_ram_machc_wom_test_runtime.o(.text), (22 bytes).
+    Removing cs_ram_machc_wom_test_startup.o(.text), (332 bytes).
+    Removing cs_ram_machx_wom_test_runtime.o(.text), (296 bytes).
+    Removing cs_ram_machx_wom_test_startup.o(.text), (136 bytes).
+    Removing dadd.o(.text), (334 bytes).
+    Removing dmul.o(.text), (228 bytes).
+    Removing ddiv.o(.text), (222 bytes).
+    Removing dfixul.o(.text), (48 bytes).
+    Removing cdrcmple.o(.text), (48 bytes).
+    Removing depilogue.o(.text), (186 bytes).
+
+31 unused section(s) (total 2658 bytes) removed from the image.
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    RESET                                    0x00000000   Section      320  startup_m451series.o(RESET)
+    ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
+    ../clib/microlib/printf/stubs.s          0x00000000   Number         0  stubs.o ABSOLUTE
+    ../clib/microlib/string/memcmp.c         0x00000000   Number         0  memcmp.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
+    ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
+    ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
+    ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
+    ../fplib/microlib/fpdiv.c                0x00000000   Number         0  ddiv.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixul.o ABSOLUTE
+    ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
+    IEC60730\CS_cpureg_test_runtime.s        0x00000000   Number         0  cs_cpureg_test_runtime.o ABSOLUTE
+    IEC60730\CS_cpureg_test_startup.s        0x00000000   Number         0  cs_cpureg_test_startup.o ABSOLUTE
+    IEC60730\CS_ram_machc_wom_test_runtime.s 0x00000000   Number         0  cs_ram_machc_wom_test_runtime.o ABSOLUTE
+    IEC60730\CS_ram_machc_wom_test_startup.s 0x00000000   Number         0  cs_ram_machc_wom_test_startup.o ABSOLUTE
+    IEC60730\CS_ram_machx_wom_test_runtime.s 0x00000000   Number         0  cs_ram_machx_wom_test_runtime.o ABSOLUTE
+    IEC60730\CS_ram_machx_wom_test_startup.s 0x00000000   Number         0  cs_ram_machx_wom_test_startup.o ABSOLUTE
+    ___Main.c                                0x00000000   Number         0  ___main.o ABSOLUTE
+    ___Main.c                                0x00000000   Number         0  ___main.o ABSOLUTE
+    cdrcmple.s                               0x00000000   Number         0  cdrcmple.o ABSOLUTE
+    handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
+    init.s                                   0x00000000   Number         0  init.o ABSOLUTE
+    library\\clk.c                           0x00000000   Number         0  clk.o ABSOLUTE
+    library\\retarget.c                      0x00000000   Number         0  retarget.o ABSOLUTE
+    library\\spi.c                           0x00000000   Number         0  spi.o ABSOLUTE
+    library\\sys.c                           0x00000000   Number         0  sys.o ABSOLUTE
+    library\\system_M451Series.c             0x00000000   Number         0  system_m451series.o ABSOLUTE
+    library\\uart.c                          0x00000000   Number         0  uart.o ABSOLUTE
+    library\clk.c                            0x00000000   Number         0  clk.o ABSOLUTE
+    library\retarget.c                       0x00000000   Number         0  retarget.o ABSOLUTE
+    library\spi.c                            0x00000000   Number         0  spi.o ABSOLUTE
+    library\startup_M451Series.s             0x00000000   Number         0  startup_m451series.o ABSOLUTE
+    library\sys.c                            0x00000000   Number         0  sys.o ABSOLUTE
+    library\system_M451Series.c              0x00000000   Number         0  system_m451series.o ABSOLUTE
+    library\uart.c                           0x00000000   Number         0  uart.o ABSOLUTE
+    src\CS_pc_test_startup.c                 0x00000000   Number         0  cs_pc_test_startup.o ABSOLUTE
+    .ARM.Collect$$$$00000000                 0x00000140   Section        0  entry.o(.ARM.Collect$$$$00000000)
+    .ARM.Collect$$$$00000001                 0x00000140   Section        4  entry2.o(.ARM.Collect$$$$00000001)
+    .ARM.Collect$$$$00000004                 0x00000144   Section        4  entry5.o(.ARM.Collect$$$$00000004)
+    .ARM.Collect$$$$00000008                 0x00000148   Section        0  entry7b.o(.ARM.Collect$$$$00000008)
+    .ARM.Collect$$$$0000000A                 0x00000148   Section        0  entry8b.o(.ARM.Collect$$$$0000000A)
+    .ARM.Collect$$$$0000000B                 0x00000148   Section        8  entry9a.o(.ARM.Collect$$$$0000000B)
+    .ARM.Collect$$$$0000000D                 0x00000150   Section        0  entry10a.o(.ARM.Collect$$$$0000000D)
+    .ARM.Collect$$$$0000000F                 0x00000150   Section        0  entry11a.o(.ARM.Collect$$$$0000000F)
+    .ARM.Collect$$$$00002712                 0x00000150   Section        4  entry2.o(.ARM.Collect$$$$00002712)
+    __lit__00000000                          0x00000150   Data           4  entry2.o(.ARM.Collect$$$$00002712)
+    .emb_text                                0x00000154   Section       82  retarget.o(.emb_text)
+    $v0                                      0x00000154   Number         0  retarget.o(.emb_text)
+    .text                                    0x000001a8   Section        0  system_m451series.o(.text)
+    CLK_GetPLLClockFreq                      0x0000025d   Thumb Code    86  system_m451series.o(.text)
+    .text                                    0x000002e0   Section       92  startup_m451series.o(.text)
+    $v0                                      0x000002e0   Number         0  startup_m451series.o(.text)
+    Default_Handler                          0x00000325   Thumb Code     2  startup_m451series.o(.text)
+    .text                                    0x0000033c   Section        0  ___main.o(.text)
+    SYS_UnlockReg                            0x0000033d   Thumb Code    34  ___main.o(.text)
+    FMC_Write                                0x0000035f   Thumb Code    28  ___main.o(.text)
+    FMC_Read                                 0x0000037b   Thumb Code    36  ___main.o(.text)
+    FMC_Erase                                0x0000039f   Thumb Code    58  ___main.o(.text)
+    gem3RespErrReason                        0x000003d9   Thumb Code    10  ___main.o(.text)
+    gem3RxEvt_System                         0x000003e3   Thumb Code    56  ___main.o(.text)
+    gem3RxResp_System                        0x0000041b   Thumb Code   186  ___main.o(.text)
+    gem3RxResp_Hardware                      0x000004d5   Thumb Code   102  ___main.o(.text)
+    gem3RxEvt_BleControl                     0x0000053b   Thumb Code   160  ___main.o(.text)
+    gem3RxResp_BleControl                    0x000005db   Thumb Code   194  ___main.o(.text)
+    gem3RxResp_BleConfiguration              0x0000069d   Thumb Code   366  ___main.o(.text)
+    gem3RxResp_BleService                    0x0000080b   Thumb Code   528  ___main.o(.text)
+    gem3RxEvt_BleReceiver                    0x00000a1b   Thumb Code  1064  ___main.o(.text)
+    gem3RxResp_BleReceiver                   0x00000e43   Thumb Code   164  ___main.o(.text)
+    gem3RxEvt_SerialDataService              0x00000ee7   Thumb Code   132  ___main.o(.text)
+    gem3RxResp_SerialDataService             0x00000f6b   Thumb Code    72  ___main.o(.text)
+    gem3RxEvt_AntControl                     0x00000fb3   Thumb Code    44  ___main.o(.text)
+    gem3RxResp_AntControl                    0x00000fdf   Thumb Code   120  ___main.o(.text)
+    gem3RxResp_AntConfiguration              0x00001057   Thumb Code   320  ___main.o(.text)
+    gem3RxEvt_AntReceiver                    0x00001197   Thumb Code   574  ___main.o(.text)
+    gem3RxResp_AntReceiver                   0x000013d5   Thumb Code   358  ___main.o(.text)
+    gem3RxEvt_AntBroadcastMesh               0x0000153b   Thumb Code    44  ___main.o(.text)
+    gem3RxResp_AntBroadcastMesh              0x00001567   Thumb Code   120  ___main.o(.text)
+    gem3RxEvt_NfcRadio                       0x000015df   Thumb Code   136  ___main.o(.text)
+    gem3RxResp_NfcRadio                      0x00001667   Thumb Code   192  ___main.o(.text)
+    gem3RxEvt_GymConnect                     0x00001727   Thumb Code   456  ___main.o(.text)
+    gem3RxResp_GymConnect                    0x000018ef   Thumb Code   778  ___main.o(.text)
+    gem3RxPacketDecoder                      0x00001bf9   Thumb Code   328  ___main.o(.text)
+    Gem3Checksum                             0x00001dbb   Thumb Code    32  ___main.o(.text)
+    Gen3escapeCheck                          0x00001ddb   Thumb Code    34  ___main.o(.text)
+    Gen3TxPacket_Framing                     0x00001dfd   Thumb Code   134  ___main.o(.text)
+    gem3Cmd_0data                            0x00001e83   Thumb Code    88  ___main.o(.text)
+    gem3_txQueue_check                       0x00004e31   Thumb Code   204  ___main.o(.text)
+    g3EvtCmd2Queue                           0x00004efd   Thumb Code    56  ___main.o(.text)
+    gem3_evtQueue_check                      0x00004f35   Thumb Code    62  ___main.o(.text)
+    InitSysTick                              0x0000be6f   Thumb Code    28  ___main.o(.text)
+    Init_WDT                                 0x00010c1d   Thumb Code    38  ___main.o(.text)
+    NVIC_EnableIRQ                           0x00010cad   Thumb Code    22  ___main.o(.text)
+    NVIC_DisableIRQ                          0x00010cc3   Thumb Code    18  ___main.o(.text)
+    SYS_LockReg                              0x00010cd5   Thumb Code     8  ___main.o(.text)
+    TIMER_Start                              0x00010cdd   Thumb Code    10  ___main.o(.text)
+    TIMER_Stop                               0x00010ce7   Thumb Code    10  ___main.o(.text)
+    TIMER_ClearIntFlag                       0x00010cf1   Thumb Code    14  ___main.o(.text)
+    .text                                    0x00010d20   Section        0  clk.o(.text)
+    CLK_GetPLLClockFreq                      0x00011227   Thumb Code    86  clk.o(.text)
+    .text                                    0x0001128c   Section        0  retarget.o(.text)
+    stackDump                                0x0001128d   Thumb Code    70  retarget.o(.text)
+    __tagsym$$used                           0x000112d3   Number         0  retarget.o(.text)
+    .text                                    0x00011484   Section        0  sys.o(.text)
+    .text                                    0x00011554   Section        0  uart.o(.text)
+    CLK_GetPLLClockFreq                      0x00011555   Thumb Code    84  uart.o(.text)
+    NVIC_EnableIRQ                           0x000118f3   Thumb Code    22  uart.o(.text)
+    NVIC_DisableIRQ                          0x00011909   Thumb Code    18  uart.o(.text)
+    .text                                    0x0001194c   Section        0  spi.o(.text)
+    CLK_GetPLLClockFreq                      0x0001194d   Thumb Code    84  spi.o(.text)
+    I2S_GetSourceClockFreq                   0x000122f5   Thumb Code   168  spi.o(.text)
+    .text                                    0x0001262c   Section        0  memcpya.o(.text)
+    .text                                    0x00012650   Section        0  memseta.o(.text)
+    .text                                    0x00012674   Section        0  memcmp.o(.text)
+    .text                                    0x0001268e   Section        0  uldiv.o(.text)
+    .text                                    0x000126f0   Section       36  init.o(.text)
+    .text                                    0x00012714   Section        0  llshl.o(.text)
+    .text                                    0x00012732   Section        0  llushr.o(.text)
+    i.__0printf$5                            0x00012754   Section        0  printf5.o(i.__0printf$5)
+    i.__scatterload_copy                     0x00012774   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x00012782   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x00012784   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i._printf_core                           0x00012794   Section        0  printf5.o(i._printf_core)
+    _printf_core                             0x00012795   Thumb Code   658  printf5.o(i._printf_core)
+    .constdata                               0x00012a54   Section     2704  ___main.o(.constdata)
+    .constdata                               0x000134e4   Section       48  uart.o(.constdata)
+    .data                                    0x20000000   Section       44  system_m451series.o(.data)
+    .data                                    0x2000002c   Section     1056  ___main.o(.data)
+    .data                                    0x2000044c   Section        9  retarget.o(.data)
+    g_buf_len                                0x20000454   Data           1  retarget.o(.data)
+    .bss                                     0x20000458   Section     9368  ___main.o(.bss)
+    .bss                                     0x200028f0   Section       16  retarget.o(.bss)
+    g_buf                                    0x200028f0   Data          16  retarget.o(.bss)
+    STACK                                    0x20002900   Section     2048  startup_m451series.o(STACK)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi3$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OSPACE$ROPI$EBA8$MICROLIB$REQ8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    __ARM_use_no_argv                        0x00000000   Number         0  ___main.o ABSOLUTE
+    __Vectors                                0x00000000   Data           4  startup_m451series.o(RESET)
+    _printf_a                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_c                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_charcount                        0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_d                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_e                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_f                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_flags                            0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_fp_dec                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_fp_hex                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_g                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_i                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_int_dec                          0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_l                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lc                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_ll                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lld                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lli                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llo                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llu                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llx                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_dec                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_hex                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_oct                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_ls                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_mbtowc                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_n                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_o                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_p                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_percent                          0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_pre_padding                      0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_return_value                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_s                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_sizespec                         0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_str                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_truncate_signed                  0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_truncate_unsigned                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_u                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_wc                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_wctomb                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_widthprec                        0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_x                                0x00000000   Number         0  stubs.o ABSOLUTE
+    __cpp_initialize__aeabi_                  - Undefined Weak Reference
+    __cxa_finalize                            - Undefined Weak Reference
+    __decompress                              - Undefined Weak Reference
+    _clock_init                               - Undefined Weak Reference
+    _microlib_exit                            - Undefined Weak Reference
+    __Vectors_End                            0x00000140   Data           0  startup_m451series.o(RESET)
+    __Vectors_Size                           0x00000140   Number         0  startup_m451series.o ABSOLUTE
+    __main                                   0x00000141   Thumb Code     0  entry.o(.ARM.Collect$$$$00000000)
+    _main_stk                                0x00000141   Thumb Code     0  entry2.o(.ARM.Collect$$$$00000001)
+    _main_scatterload                        0x00000145   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    __main_after_scatterload                 0x00000149   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    _main_clock                              0x00000149   Thumb Code     0  entry7b.o(.ARM.Collect$$$$00000008)
+    _main_cpp_init                           0x00000149   Thumb Code     0  entry8b.o(.ARM.Collect$$$$0000000A)
+    _main_init                               0x00000149   Thumb Code     0  entry9a.o(.ARM.Collect$$$$0000000B)
+    __rt_final_cpp                           0x00000151   Thumb Code     0  entry10a.o(.ARM.Collect$$$$0000000D)
+    __rt_final_exit                          0x00000151   Thumb Code     0  entry11a.o(.ARM.Collect$$$$0000000F)
+    HardFault_Handler                        0x00000155   Thumb Code    60  retarget.o(.emb_text)
+    SH_DoCommand                             0x00000195   Thumb Code    18  retarget.o(.emb_text)
+    SystemCoreClockUpdate                    0x000001a9   Thumb Code    74  system_m451series.o(.text)
+    SystemInit                               0x000001f3   Thumb Code   106  system_m451series.o(.text)
+    Reset_Handler                            0x000002e1   Thumb Code    50  startup_m451series.o(.text)
+    NMI_Handler                              0x00000313   Thumb Code     2  startup_m451series.o(.text)
+    MemManage_Handler                        0x00000317   Thumb Code     2  startup_m451series.o(.text)
+    BusFault_Handler                         0x00000319   Thumb Code     2  startup_m451series.o(.text)
+    UsageFault_Handler                       0x0000031b   Thumb Code     2  startup_m451series.o(.text)
+    SVC_Handler                              0x0000031d   Thumb Code     2  startup_m451series.o(.text)
+    DebugMon_Handler                         0x0000031f   Thumb Code     2  startup_m451series.o(.text)
+    PendSV_Handler                           0x00000321   Thumb Code     2  startup_m451series.o(.text)
+    ACMP01_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    ADC00_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    ADC01_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    ADC02_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    ADC03_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    BOD_IRQHandler                           0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    BRAKE0_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    BRAKE1_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    CAN0_IRQHandler                          0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    CLKFAIL_IRQHandler                       0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    DAC_IRQHandler                           0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    EINT0_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    EINT1_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    EINT2_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    EINT3_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    EINT4_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    EINT5_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    GPA_IRQHandler                           0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    GPC_IRQHandler                           0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    GPE_IRQHandler                           0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    GPF_IRQHandler                           0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    I2C0_IRQHandler                          0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    I2C1_IRQHandler                          0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    IRC_IRQHandler                           0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    PDMA_IRQHandler                          0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    PWM0P0_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    PWM0P1_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    PWM0P2_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    PWM1P0_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    PWM1P1_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    PWM1P2_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    PWRWU_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    RAMPE_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    RTC_IRQHandler                           0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    SC0_IRQHandler                           0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    SPI1_IRQHandler                          0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    TAMPER_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    TK_IRQHandler                            0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    TMR2_IRQHandler                          0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    TMR3_IRQHandler                          0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    UART1_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    UART2_IRQHandler                         0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    USBD_IRQHandler                          0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    USBH_IRQHandler                          0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    USBOTG_IRQHandler                        0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    WWDT_IRQHandler                          0x00000325   Thumb Code     0  startup_m451series.o(.text)
+    _tx_Write2Queue                          0x00001d41   Thumb Code   122  ___main.o(.text)
+    gem3_sys_Ping                            0x00001edb   Thumb Code    14  ___main.o(.text)
+    gem3_sys_Shutdown                        0x00001ee9   Thumb Code    14  ___main.o(.text)
+    gem3_sys_GetGemModuleVersionVersionInformation 0x00001ef7   Thumb Code    14  ___main.o(.text)
+    gem3_sys_Restart                         0x00001f05   Thumb Code    28  ___main.o(.text)
+    gem3_sys_GetSerialNumber                 0x00001f21   Thumb Code    14  ___main.o(.text)
+    gem3_sys_DisableGemHciInterface          0x00001f2f   Thumb Code    14  ___main.o(.text)
+    gem3_sys_ConfigureBaudrate               0x00001f3d   Thumb Code   172  ___main.o(.text)
+    gem3_sys_StartRadioTest                  0x00001fe9   Thumb Code   234  ___main.o(.text)
+    gem3_sys_StopRadioTest                   0x000020d3   Thumb Code    14  ___main.o(.text)
+    gem3_sys_InitBootloader                  0x000020e1   Thumb Code   108  ___main.o(.text)
+    gem3_hw_GetIoConfiguration               0x0000214d   Thumb Code    14  ___main.o(.text)
+    gem3_hw_SetIoConfiguration               0x0000215b   Thumb Code   120  ___main.o(.text)
+    gem3_hw_GetLowFrequencyClockConfiguration 0x000021d3   Thumb Code    14  ___main.o(.text)
+    gem3_bleCtl_StartAdvertising             0x000021e1   Thumb Code    14  ___main.o(.text)
+    gem3_bleCtl_StopAdvertising              0x000021ef   Thumb Code    14  ___main.o(.text)
+    gem3_bleCtl_GetBluetoothState            0x000021fd   Thumb Code   154  ___main.o(.text)
+    gem3_bleCtl_DisconnectCentral            0x00002297   Thumb Code   154  ___main.o(.text)
+    gem3_bleCtl_MultipleBleConnectionsEnable 0x00002331   Thumb Code   108  ___main.o(.text)
+    gem3_bleCtl_GetMultipleleConnectionsState 0x0000239d   Thumb Code    14  ___main.o(.text)
+    gem3_bleCfg_GetDeviceName                0x000023ab   Thumb Code    14  ___main.o(.text)
+    gem3_bleCfg_SetDeviceName                0x000023b9   Thumb Code   122  ___main.o(.text)
+    gem3_bleCfg_GetAdvertisingRateTimeout    0x00002433   Thumb Code    88  ___main.o(.text)
+    gem3_bleCfg_SetAdvertisingRateTimeout    0x0000248b   Thumb Code   248  ___main.o(.text)
+    gem3_bleCfg_GetDeviceAddress             0x00002583   Thumb Code    14  ___main.o(.text)
+    gem3_bleCfg_SetDeviceAddress             0x00002591   Thumb Code   142  ___main.o(.text)
+    gem3_bleCfg_SetRadioTransmitPower        0x0000261f   Thumb Code   108  ___main.o(.text)
+    gem3_bleCfg_GetConnectionInterval        0x0000268b   Thumb Code    14  ___main.o(.text)
+    gem3_bleCfg_SetConnectionInterval        0x00002699   Thumb Code   168  ___main.o(.text)
+    gem3_bleCfg_GetManufacturerSpecificAdvertisitngData 0x00002741   Thumb Code    14  ___main.o(.text)
+    gem3_bleCfg_SetManufacturerSpecificAdvertisitngData 0x0000274f   Thumb Code   122  ___main.o(.text)
+    gem3_bleSvc_GetManufacturerNameString    0x000027c9   Thumb Code    14  ___main.o(.text)
+    gem3_bleSvc_SetManufacturerNameString    0x000027d7   Thumb Code   122  ___main.o(.text)
+    gem3_bleSvc_GetModelNumberString         0x00002851   Thumb Code    14  ___main.o(.text)
+    gem3_bleSvc_SetModelNumberString         0x0000285f   Thumb Code   122  ___main.o(.text)
+    gem3_bleSvc_GetSerialNumberString        0x000028d9   Thumb Code    14  ___main.o(.text)
+    gem3_bleSvc_SetSerialNumberString        0x000028e7   Thumb Code   122  ___main.o(.text)
+    gem3_bleSvc_GetHardwareRevision          0x00002961   Thumb Code    14  ___main.o(.text)
+    gem3_bleSvc_SetHardwareRevision          0x0000296f   Thumb Code   122  ___main.o(.text)
+    gem3_bleSvc_GetFirmwareRevisionString    0x000029e9   Thumb Code    14  ___main.o(.text)
+    gem3_bleSvc_SetFirmwareRevisionString    0x000029f7   Thumb Code   122  ___main.o(.text)
+    gem3_bleSvc_GetBatteryServicecInclude    0x00002a71   Thumb Code    14  ___main.o(.text)
+    gem3_bleSvc_SetBatteryServicecInclude    0x00002a7f   Thumb Code   108  ___main.o(.text)
+    gem3_bleSvc_GetReportBatteryLevel        0x00002aeb   Thumb Code    14  ___main.o(.text)
+    gem3_bleSvc_SetReportBatteryLevel        0x00002af9   Thumb Code   108  ___main.o(.text)
+    gem3_bleSvc_GetPnpID                     0x00002b65   Thumb Code    14  ___main.o(.text)
+    gem3_bleSvc_SetPnpID                     0x00002b73   Thumb Code   228  ___main.o(.text)
+    gem3_bleSvc_GetBikeSpeedAndCadenceServiceInclude 0x00002c57   Thumb Code    14  ___main.o(.text)
+    gem3_bleSvc_SetBikeSpeedAndCadenceServiceInclude 0x00002c65   Thumb Code   106  ___main.o(.text)
+    gem3_bleSvc_GetBikePowerServiceInclude   0x00002ccf   Thumb Code    14  ___main.o(.text)
+    gem3_bleSvc_SetBikePowerServiceInclude   0x00002cdd   Thumb Code   108  ___main.o(.text)
+    gem3_bleRcv_StartDiscovery               0x00002d49   Thumb Code   168  ___main.o(.text)
+    gem3_bleRcv_StopDiscovery                0x00002df1   Thumb Code   126  ___main.o(.text)
+    gem3_bleRcv_StartiBeaconDiscovery        0x00002e6f   Thumb Code   202  ___main.o(.text)
+    gem3_bleRcv_ConnectDevice                0x00002f39   Thumb Code   214  ___main.o(.text)
+    gem3_bleRcv_DisconnectDevice             0x0000300f   Thumb Code   128  ___main.o(.text)
+    gem3_sds_SendSerialData                  0x0000308f   Thumb Code   122  ___main.o(.text)
+    gem3_sds_RequestMaximumSendLength        0x00003109   Thumb Code    14  ___main.o(.text)
+    gem3_sds_GetVerifiedConnectionState      0x00003117   Thumb Code    14  ___main.o(.text)
+    gem3_antCtl_GetAntProfileEnable          0x00003125   Thumb Code   106  ___main.o(.text)
+    gem3_antCtl_SetAntProfileEnable          0x0000318f   Thumb Code   126  ___main.o(.text)
+    gem3_antCtl_GetAntProfileFrequencyDiversitySetting 0x0000320d   Thumb Code   108  ___main.o(.text)
+    gem3_antCtl_SetAntProfileFrequencyDiversitySetting 0x00003279   Thumb Code   166  ___main.o(.text)
+    gem3_antCtl_GetDeviceNumber              0x0000331f   Thumb Code    14  ___main.o(.text)
+    gem3_antCtl_SetDeviceNumber              0x0000332d   Thumb Code   170  ___main.o(.text)
+    gem3_antCtl_GetRadioTransmitPower        0x000033d7   Thumb Code    14  ___main.o(.text)
+    gem3_antCtl_SetRadioTransmitPower        0x000033e5   Thumb Code   108  ___main.o(.text)
+    gem3_antCtl_GetReportBatteryLevel        0x00003451   Thumb Code    14  ___main.o(.text)
+    gem3_antCtl_SetReportBatteryLevel        0x0000345f   Thumb Code   148  ___main.o(.text)
+    gem3_antCtl_GetHardwareVersion           0x000034f3   Thumb Code    14  ___main.o(.text)
+    gem3_antCtl_SetHardwareVersion           0x00003501   Thumb Code   108  ___main.o(.text)
+    gem3_antCtl_GetManufacturerIdentifier    0x0000356d   Thumb Code    14  ___main.o(.text)
+    gem3_antCtl_SetManufacturerIdentifier    0x0000357b   Thumb Code   128  ___main.o(.text)
+    gem3_antCtl_GetModelNumber               0x000035fb   Thumb Code    14  ___main.o(.text)
+    gem3_antCtl_SetModelNumber               0x00003609   Thumb Code   128  ___main.o(.text)
+    gem3_antCtl_GetSoftwareVersion           0x00003689   Thumb Code    14  ___main.o(.text)
+    gem3_antCtl_SetSoftwareVersionr          0x00003697   Thumb Code   128  ___main.o(.text)
+    gem3_antCtl_GetSerialNumber              0x00003717   Thumb Code    14  ___main.o(.text)
+    gem3_antCtl_SetSerialNumber              0x00003725   Thumb Code   172  ___main.o(.text)
+    gem3_antRcv_StartDiscoveryr              0x000037d1   Thumb Code   168  ___main.o(.text)
+    gem3_antRcv_StopDiscoveryr               0x00003879   Thumb Code   126  ___main.o(.text)
+    gem3_antRcv_ConnectDevice                0x000038f7   Thumb Code   240  ___main.o(.text)
+    gem3_antRcv_DisconnectDevice             0x000039e7   Thumb Code   128  ___main.o(.text)
+    gem3_antRcv_RequestCalibration           0x00003a67   Thumb Code   148  ___main.o(.text)
+    gem3_antRcv_RequestManufacturer          0x00003afb   Thumb Code   128  ___main.o(.text)
+    gem3_antRcv_RequestBatteryStatus         0x00003b7b   Thumb Code   148  ___main.o(.text)
+    gem3_antRcv_SaveSlopCommand              0x00003c0f   Thumb Code   148  ___main.o(.text)
+    gem3_antRcv_SaveSerialCommand            0x00003ca3   Thumb Code   148  ___main.o(.text)
+    gem3_antRcv_EnableFrequencyDiversityForRxProfile 0x00003d37   Thumb Code   148  ___main.o(.text)
+    gem3_antRcv_DisableFrequencyDiversityForRxProfile 0x00003dcb   Thumb Code   128  ___main.o(.text)
+    gem3_antMesh_EnableAntBroadcastMesh      0x00003e4b   Thumb Code   128  ___main.o(.text)
+    gem3_antMesh_DisableAntBroadcastMesh     0x00003ecb   Thumb Code    14  ___main.o(.text)
+    gem3_antMesh_SetBroadcastStateDate       0x00003ed9   Thumb Code   168  ___main.o(.text)
+    gem3_antMesh_GetBroadcastStateData       0x00003f81   Thumb Code    14  ___main.o(.text)
+    gem3_antMesh_ControlAntBroadcastMeshDebugChannel 0x00003f8f   Thumb Code   108  ___main.o(.text)
+    gem3_NFC_EnableNfcRadio                  0x00003ffb   Thumb Code    14  ___main.o(.text)
+    gem3_NFC_DisableNfcRadio                 0x00004009   Thumb Code    14  ___main.o(.text)
+    gem3_NFC_SetNfcReaderScanPeriod          0x00004017   Thumb Code   128  ___main.o(.text)
+    gem3_NFC_GetNfcReaderScanPeriod          0x00004097   Thumb Code    14  ___main.o(.text)
+    gem3_NFC_SetNfcRadioTestMode             0x000040a5   Thumb Code   108  ___main.o(.text)
+    gem3_NFC_SetNfcTagBoardConfiguration     0x00004111   Thumb Code   122  ___main.o(.text)
+    gem3_NFC_GetNfcTagBoardConfiguration     0x0000418b   Thumb Code    14  ___main.o(.text)
+    gem3_NFC_NfcTagBoardCommsCheck           0x00004199   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_GetFitnessEquipmentType         0x000041a7   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_SetFitnessEquipmentType         0x000041b5   Thumb Code   108  ___main.o(.text)
+    gem3_Gym_GetFitnessEquipmentState        0x00004221   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_SetFitnessEquipmentState        0x0000422f   Thumb Code   122  ___main.o(.text)
+    gem3_Gym_GetFitnessEquipmentWorkoutProgramName 0x000042a9   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_SetFitnessEquipmentWorkoutProgramName 0x000042b7   Thumb Code   122  ___main.o(.text)
+    gem3_Gym_GetStaticMovementLength         0x00004331   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_SetStaticMovementLength         0x0000433f   Thumb Code   108  ___main.o(.text)
+    gem3_Gym_UpdateWorkoutData               0x000043ab   Thumb Code   122  ___main.o(.text)
+    gem3_Gym_GetGymConnectAdditionalOptions  0x00004425   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_SetGymConnectAdditionalOptions  0x00004433   Thumb Code   206  ___main.o(.text)
+    gem3_Gym_NotifySupportUploadItemTypeMessage 0x00004501   Thumb Code   122  ___main.o(.text)
+    gem3_Gym_NotifyBeginUploadReceivedMessage 0x0000457b   Thumb Code   148  ___main.o(.text)
+    gem3_Gym_NotifyUploadChunkReceivedMessage 0x0000460f   Thumb Code   128  ___main.o(.text)
+    gem3_Gym_NotifyFinishUploadReceivedMessage 0x0000468f   Thumb Code   148  ___main.o(.text)
+    gem3_Gym_NotifyCancelUploadReceivedMessage 0x00004723   Thumb Code   128  ___main.o(.text)
+    gem3_Gym_NotifyUploadErrorMessage        0x000047a3   Thumb Code   108  ___main.o(.text)
+    gem3_Gym_NotifyUploadProcessingAndIssuesMessage 0x0000480f   Thumb Code   122  ___main.o(.text)
+    gem3_Gym_SetFitnessEquipmentControlFeature 0x00004889   Thumb Code   172  ___main.o(.text)
+    gem3_Gym_GetFitnessEquipmentControlFeature 0x00004935   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_SetSupportedSpeedRange          0x00004943   Thumb Code   208  ___main.o(.text)
+    gem3_Gym_GetSupportedSpeedRange          0x00004a13   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_SetSupportedInclineControlRange 0x00004a21   Thumb Code   208  ___main.o(.text)
+    gem3_Gym_GetSupportedInclineControlRange 0x00004af1   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_SetSupportedResistanceControlRange 0x00004aff   Thumb Code   208  ___main.o(.text)
+    gem3_Gym_GetSupportedResistanceControlRange 0x00004bcf   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_SetSupportedTargetPowerRange    0x00004bdd   Thumb Code   208  ___main.o(.text)
+    gem3_Gym_GetSupportedTargetPowerRange    0x00004cad   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_SetSupportedTargetHeartRateControlRange 0x00004cbb   Thumb Code   208  ___main.o(.text)
+    gem3_Gym_GetSupportedTargetHeartRateControlRange 0x00004d8b   Thumb Code    14  ___main.o(.text)
+    gem3_Gym_NotifyEquipmentControlMessageReceived 0x00004d99   Thumb Code   122  ___main.o(.text)
+    gem3_1ms_int                             0x00004e13   Thumb Code    30  ___main.o(.text)
+    gem3IrqRxHandle                          0x00004f73   Thumb Code   488  ___main.o(.text)
+    gme3EvtHandler                           0x0000515b   Thumb Code    18  ___main.o(.text)
+    gem3_Initial                             0x0000516d   Thumb Code    58  ___main.o(.text)
+    WriteUSART3                              0x000051a7   Thumb Code    20  ___main.o(.text)
+    UART3_IRQHandler                         0x000051bb   Thumb Code   114  ___main.o(.text)
+    uart_tx                                  0x0000522d   Thumb Code    38  ___main.o(.text)
+    getBTDeviceNane_Mcu                      0x00005253   Thumb Code   108  ___main.o(.text)
+    CkGem3                                   0x000052bf   Thumb Code    42  ___main.o(.text)
+    Ftms_Data_IndoorBike                     0x000052e9   Thumb Code   984  ___main.o(.text)
+    cal_crank_rpm                            0x000056c1   Thumb Code   414  ___main.o(.text)
+    check_cmd_err_cnt                        0x0000585f   Thumb Code    40  ___main.o(.text)
+    F_Gem3_init                              0x00005887   Thumb Code   828  ___main.o(.text)
+    sds_tx_chksum                            0x00005bc3   Thumb Code    36  ___main.o(.text)
+    Gem3_sds_trans                           0x00005be7   Thumb Code  2536  ___main.o(.text)
+    Gem3_Loop_idle                           0x000065cf   Thumb Code  5122  ___main.o(.text)
+    Gem3_Loop_safety_off                     0x000079d1   Thumb Code    62  ___main.o(.text)
+    Gem3_Loop_manual                         0x00007a0f   Thumb Code   932  ___main.o(.text)
+    Gem3_Loop_error                          0x00007db3   Thumb Code     2  ___main.o(.text)
+    Gem3_Loop_factory                        0x00007db5   Thumb Code     2  ___main.o(.text)
+    F_CheckGem3_Loop                         0x00007db7   Thumb Code    84  ___main.o(.text)
+    rx_data_to_16                            0x00007e0b   Thumb Code    26  ___main.o(.text)
+    F_RxProcess0_FmMCU                       0x00007e25   Thumb Code  2474  ___main.o(.text)
+    F_Show7Seg                               0x000087cf   Thumb Code    14  ___main.o(.text)
+    F_Check7Seg                              0x000087dd   Thumb Code    20  ___main.o(.text)
+    Int_BCD                                  0x000087f1   Thumb Code   106  ___main.o(.text)
+    Display_7Seg8p_2s                        0x0000885b   Thumb Code    54  ___main.o(.text)
+    Display_speed                            0x00008891   Thumb Code    16  ___main.o(.text)
+    WriteUSART0                              0x000088a1   Thumb Code    20  ___main.o(.text)
+    Tx0_out                                  0x000088b5   Thumb Code   310  ___main.o(.text)
+    TxBuf0_to_TxBuf0_split                   0x000089eb   Thumb Code   172  ___main.o(.text)
+    crc_chk                                  0x00008a97   Thumb Code    62  ___main.o(.text)
+    F_TxProcess0_ToMCU                       0x00008ad5   Thumb Code   516  ___main.o(.text)
+    run_RS485                                0x00008cd9   Thumb Code  1760  ___main.o(.text)
+    Char_HEX                                 0x000093b9   Thumb Code    32  ___main.o(.text)
+    Reset                                    0x000093d9   Thumb Code    12  ___main.o(.text)
+    inc_stop                                 0x000093e5   Thumb Code    42  ___main.o(.text)
+    inc_err_detect                           0x0000940f   Thumb Code   296  ___main.o(.text)
+    F_RTC                                    0x00009537   Thumb Code   988  ___main.o(.text)
+    F_2mSecProcess                           0x00009913   Thumb Code   542  ___main.o(.text)
+    Force_Wait                               0x00009b31   Thumb Code    32  ___main.o(.text)
+    F_CheckGEM3_Ping                         0x00009b51   Thumb Code    80  ___main.o(.text)
+    set_gym_simu_garde_data                  0x00009ba1   Thumb Code    42  ___main.o(.text)
+    Display_incline                          0x00009bcb   Thumb Code    20  ___main.o(.text)
+    F_Gem3_bike_simulation                   0x00009bdf   Thumb Code   680  ___main.o(.text)
+    ant_device_connect                       0x00009e87   Thumb Code   178  ___main.o(.text)
+    ant_device_disconnect                    0x00009f39   Thumb Code   202  ___main.o(.text)
+    ble_device_connect                       0x0000a003   Thumb Code    82  ___main.o(.text)
+    ble_device_disconnect                    0x0000a055   Thumb Code   202  ___main.o(.text)
+    sds_rx_chksum                            0x0000a11f   Thumb Code    50  ___main.o(.text)
+    check_app_cmd                            0x0000a151   Thumb Code  3108  ___main.o(.text)
+    Gem3_sds_receive                         0x0000ad75   Thumb Code   196  ___main.o(.text)
+    F_Gem3_Evt_Handle                        0x0000ae39   Thumb Code  1010  ___main.o(.text)
+    F_gem2_test                              0x0000b22b   Thumb Code   396  ___main.o(.text)
+    F_10msecLoop_deviceScan                  0x0000b3b7   Thumb Code  1174  ___main.o(.text)
+    SysTick_Handler                          0x0000b84d   Thumb Code    84  ___main.o(.text)
+    DelayX                                   0x0000b8a1   Thumb Code    16  ___main.o(.text)
+    WDT_IRQHandler                           0x0000b8b1   Thumb Code   108  ___main.o(.text)
+    SPI0_IRQHandler                          0x0000b91d   Thumb Code    68  ___main.o(.text)
+    SPI2_IRQHandler                          0x0000b961   Thumb Code   152  ___main.o(.text)
+    IEC_chk_int_time1                        0x0000b9f9   Thumb Code     2  ___main.o(.text)
+    IEC_chk_clk_time1                        0x0000b9fb   Thumb Code     2  ___main.o(.text)
+    TMR0_IRQHandler                          0x0000b9fd   Thumb Code    62  ___main.o(.text)
+    F_BeepPulse                              0x0000ba3b   Thumb Code   142  ___main.o(.text)
+    flash_7Seg                               0x0000bac9   Thumb Code    80  ___main.o(.text)
+    TMR1_IRQHandler                          0x0000bb19   Thumb Code   704  ___main.o(.text)
+    GPB_IRQHandler                           0x0000bdd9   Thumb Code    36  ___main.o(.text)
+    GPD_IRQHandler                           0x0000bdfd   Thumb Code    32  ___main.o(.text)
+    Delay1ms                                 0x0000be1d   Thumb Code    20  ___main.o(.text)
+    Delay5ms                                 0x0000be31   Thumb Code    16  ___main.o(.text)
+    Delay500ms                               0x0000be41   Thumb Code    16  ___main.o(.text)
+    ev_Enable_INT                            0x0000be51   Thumb Code    30  ___main.o(.text)
+    Time0_init                               0x0000be8b   Thumb Code    22  ___main.o(.text)
+    Time1_init                               0x0000bea1   Thumb Code    24  ___main.o(.text)
+    UART0_Init                               0x0000beb9   Thumb Code    94  ___main.o(.text)
+    UART1_Init                               0x0000bf17   Thumb Code   100  ___main.o(.text)
+    UART3_Init                               0x0000bf7b   Thumb Code   100  ___main.o(.text)
+    E_erp_init                               0x0000bfdf   Thumb Code    64  ___main.o(.text)
+    IO_Init                                  0x0000c01f   Thumb Code   198  ___main.o(.text)
+    SPI_Init                                 0x0000c0e5   Thumb Code   258  ___main.o(.text)
+    SYS_Init                                 0x0000c1e7   Thumb Code   168  ___main.o(.text)
+    GetASCII                                 0x0000c28f   Thumb Code    26  ___main.o(.text)
+    read_UID                                 0x0000c2a9   Thumb Code    96  ___main.o(.text)
+    read_flash_init                          0x0000c309   Thumb Code   330  ___main.o(.text)
+    update_check                             0x0000c453   Thumb Code   216  ___main.o(.text)
+    F_normal_mode                            0x0000c52b   Thumb Code     2  ___main.o(.text)
+    prodcut_test_mode                        0x0000c52d   Thumb Code   288  ___main.o(.text)
+    Display_7Seg8                            0x0000c64d   Thumb Code    56  ___main.o(.text)
+    F_ErrorMode                              0x0000c685   Thumb Code   186  ___main.o(.text)
+    check_incline_zero                       0x0000c73f   Thumb Code   106  ___main.o(.text)
+    F_SafetyMode                             0x0000c7a9   Thumb Code    66  ___main.o(.text)
+    set_inc_table                            0x0000c7eb   Thumb Code    74  ___main.o(.text)
+    F_BeepProcess                            0x0000c835   Thumb Code   334  ___main.o(.text)
+    Force_Wait_Beep                          0x0000c983   Thumb Code    36  ___main.o(.text)
+    F_FactoryMode                            0x0000c9a7   Thumb Code  1334  ___main.o(.text)
+    key_start_to_run                         0x0000cedd   Thumb Code   214  ___main.o(.text)
+    F_idle_mode_init                         0x0000cfb3   Thumb Code   200  ___main.o(.text)
+    F_SaveOdo                                0x0000d07b   Thumb Code   112  ___main.o(.text)
+    dist_line_led                            0x0000d0eb   Thumb Code   212  ___main.o(.text)
+    app_stop_direct_idle                     0x0000d1bf   Thumb Code   134  ___main.o(.text)
+    key_stop_direct_idle                     0x0000d245   Thumb Code   318  ___main.o(.text)
+    Cal_watts                                0x0000d383   Thumb Code   152  ___main.o(.text)
+    Cal_rpm                                  0x0000d41b   Thumb Code    50  ___main.o(.text)
+    F_cal_real_spd                           0x0000d44d   Thumb Code   154  ___main.o(.text)
+    check_cool_speed                         0x0000d4e7   Thumb Code   236  ___main.o(.text)
+    key_stop_to_pause                        0x0000d5d3   Thumb Code   180  ___main.o(.text)
+    F_dist_down_event                        0x0000d687   Thumb Code    66  ___main.o(.text)
+    Cal_OdoTime                              0x0000d6c9   Thumb Code    68  ___main.o(.text)
+    Cal_OdoMeter                             0x0000d70d   Thumb Code   210  ___main.o(.text)
+    Cal_vertical                             0x0000d7df   Thumb Code   118  ___main.o(.text)
+    speed_line_led                           0x0000d855   Thumb Code   216  ___main.o(.text)
+    flash_line_led                           0x0000d92d   Thumb Code    52  ___main.o(.text)
+    Cal_Distance                             0x0000d961   Thumb Code   374  ___main.o(.text)
+    Cal_Time                                 0x0000dad7   Thumb Code   168  ___main.o(.text)
+    F_show_real_spd                          0x0000db7f   Thumb Code    52  ___main.o(.text)
+    F_DataProcess                            0x0000dbb3   Thumb Code   526  ___main.o(.text)
+    Key_Alarm                                0x0000ddc1   Thumb Code    48  ___main.o(.text)
+    Key_UpDn_INC                             0x0000ddf1   Thumb Code   398  ___main.o(.text)
+    Key_UpDn_SPD                             0x0000df7f   Thumb Code   380  ___main.o(.text)
+    F_321go_load                             0x0000e0fb   Thumb Code   176  ___main.o(.text)
+    F_Clear7Seg_all                          0x0000e1ab   Thumb Code    44  ___main.o(.text)
+    display_run_init                         0x0000e1d7   Thumb Code   376  ___main.o(.text)
+    chk_back_to_idle                         0x0000e34f   Thumb Code     2  ___main.o(.text)
+    F_manual_mode                            0x0000e351   Thumb Code   540  ___main.o(.text)
+    clear_ble_ftms_data                      0x0000e56d   Thumb Code    58  ___main.o(.text)
+    F_idle_mode                              0x0000e5a7   Thumb Code   172  ___main.o(.text)
+    ClearActionMode                          0x0000e653   Thumb Code    62  ___main.o(.text)
+    error_to_stop_inverter                   0x0000e691   Thumb Code    42  ___main.o(.text)
+    F_ErrorProcess                           0x0000e6bb   Thumb Code   406  ___main.o(.text)
+    SpeedProcess                             0x0000e851   Thumb Code    94  ___main.o(.text)
+    F_safeykey                               0x0000e8af   Thumb Code   718  ___main.o(.text)
+    Incline_process_enable                   0x0000eb7d   Thumb Code   114  ___main.o(.text)
+    ClearHasKey                              0x0000ebef   Thumb Code    14  ___main.o(.text)
+    F_KeyPORTDBuffer_OrSum                   0x0000ebfd   Thumb Code    56  ___main.o(.text)
+    Force_IdleMode                           0x0000ec35   Thumb Code    34  ___main.o(.text)
+    F_CalKeyValue                            0x0000ec57   Thumb Code    46  ___main.o(.text)
+    F_ScanLine                               0x0000ec85   Thumb Code   104  ___main.o(.text)
+    F_Show7SegP                              0x0000eced   Thumb Code    28  ___main.o(.text)
+    F_CheckMultiKey                          0x0000ed09   Thumb Code  1460  ___main.o(.text)
+    ClearHoldKeyStatus                       0x0000f2bd   Thumb Code    34  ___main.o(.text)
+    F_HoldKeyProcess                         0x0000f2df   Thumb Code   456  ___main.o(.text)
+    F_KeyboardScan                           0x0000f4a7   Thumb Code   556  ___main.o(.text)
+    PowerDownFunction                        0x0000f6d3   Thumb Code   260  ___main.o(.text)
+    F_CheckSleep                             0x0000f7d7   Thumb Code   242  ___main.o(.text)
+    F_Show7Seg_all                           0x0000f8c9   Thumb Code    26  ___main.o(.text)
+    IEC_chk_err_occur                        0x0000f8e3   Thumb Code    76  ___main.o(.text)
+    Init_SPI                                 0x0000f92f   Thumb Code    52  ___main.o(.text)
+    data_init                                0x0000f963   Thumb Code    70  ___main.o(.text)
+    main                                     0x0000f9a9   Thumb Code   668  ___main.o(.text)
+    test                                     0x0000fc45   Thumb Code     2  ___main.o(.text)
+    F_Clear7Seg                              0x0000fc47   Thumb Code    20  ___main.o(.text)
+    Display_7Seg8_2s                         0x0000fc5b   Thumb Code    54  ___main.o(.text)
+    Char_BCD                                 0x0000fc91   Thumb Code    54  ___main.o(.text)
+    Display_7Seg8_2digital                   0x0000fcc7   Thumb Code    28  ___main.o(.text)
+    breath_line_led                          0x0000fce3   Thumb Code   418  ___main.o(.text)
+    UART0_IRQHandler                         0x0000fe85   Thumb Code    72  ___main.o(.text)
+    RM_check_send_split                      0x0000fecd   Thumb Code    64  ___main.o(.text)
+    GetUartData16                            0x0000ff0d   Thumb Code   962  ___main.o(.text)
+    GetUartData8                             0x000102cf   Thumb Code   270  ___main.o(.text)
+    Delay5us                                 0x000103dd   Thumb Code    26  ___main.o(.text)
+    Delay100us                               0x000103f7   Thumb Code    26  ___main.o(.text)
+    Delay10us                                0x00010411   Thumb Code    18  ___main.o(.text)
+    SPI_Start_write                          0x00010423   Thumb Code    50  ___main.o(.text)
+    SPI_Start_read                           0x00010455   Thumb Code    50  ___main.o(.text)
+    SPI_Stop                                 0x00010487   Thumb Code    14  ___main.o(.text)
+    SPI_SendAddr                             0x00010495   Thumb Code    72  ___main.o(.text)
+    SPI_SendData                             0x000104dd   Thumb Code    72  ___main.o(.text)
+    SPI_RecvByte                             0x00010525   Thumb Code    66  ___main.o(.text)
+    Single_Write_SPI                         0x00010567   Thumb Code    28  ___main.o(.text)
+    Single_Read_SPI                          0x00010583   Thumb Code    28  ___main.o(.text)
+    Init_I2C                                 0x0001059f   Thumb Code    48  ___main.o(.text)
+    I2C_Start                                0x000105cf   Thumb Code    62  ___main.o(.text)
+    I2C_Stop                                 0x0001060d   Thumb Code    70  ___main.o(.text)
+    I2C_Clock                                0x00010653   Thumb Code    34  ___main.o(.text)
+    Write_I2C_Byte                           0x00010675   Thumb Code   192  ___main.o(.text)
+    Read_I2C_Byte                            0x00010735   Thumb Code    94  ___main.o(.text)
+    I2C_Ackn                                 0x00010793   Thumb Code     4  ___main.o(.text)
+    Write_I2C_Control                        0x00010797   Thumb Code   352  ___main.o(.text)
+    EE_Write8                                0x000108f7   Thumb Code    64  ___main.o(.text)
+    EE_Read8                                 0x00010937   Thumb Code    64  ___main.o(.text)
+    EE_Write16                               0x00010977   Thumb Code    46  ___main.o(.text)
+    EE_Read16                                0x000109a5   Thumb Code    38  ___main.o(.text)
+    F_Read_AllEEPROM                         0x000109cb   Thumb Code     2  ___main.o(.text)
+    F_InitValue_EEROM                        0x000109cd   Thumb Code   158  ___main.o(.text)
+    write_flash_data                         0x00010a6b   Thumb Code    58  ___main.o(.text)
+    f_cal_speed                              0x00010aa5   Thumb Code    74  ___main.o(.text)
+    PowerUpFunction                          0x00010aef   Thumb Code    42  ___main.o(.text)
+    ChkLdromStop                             0x00010b19   Thumb Code    68  ___main.o(.text)
+    GenerateCRCTable                         0x00010b5d   Thumb Code   116  ___main.o(.text)
+    CRCAdd                                   0x00010bd1   Thumb Code    12  ___main.o(.text)
+    getCRC                                   0x00010bdd   Thumb Code    32  ___main.o(.text)
+    IEC60730_Flash_Test                      0x00010bfd   Thumb Code     6  ___main.o(.text)
+    CRCAdd_runtime                           0x00010c03   Thumb Code    12  ___main.o(.text)
+    IEC60730_Flash_Test_runtime              0x00010c0f   Thumb Code     2  ___main.o(.text)
+    IEC60730_Interrupt_Test                  0x00010c11   Thumb Code    10  ___main.o(.text)
+    IEC_init_chk                             0x00010c1b   Thumb Code     2  ___main.o(.text)
+    clr_WDT_cnt                              0x00010c43   Thumb Code    28  ___main.o(.text)
+    RS485_no_resp_chk                        0x00010c5f   Thumb Code    70  ___main.o(.text)
+    IEC_chk_EEPROM                           0x00010ca5   Thumb Code     2  ___main.o(.text)
+    IEC_chk_RAM                              0x00010ca7   Thumb Code     2  ___main.o(.text)
+    IEC_runtime_test                         0x00010ca9   Thumb Code     2  ___main.o(.text)
+    IEC60730_RAM_MarchCX_Test_runtime        0x00010cab   Thumb Code     2  ___main.o(.text)
+    CLK_DisableModuleClock                   0x00010d21   Thumb Code    44  clk.o(.text)
+    CLK_DisableCKO                           0x00010d4d   Thumb Code    10  clk.o(.text)
+    CLK_SetModuleClock                       0x00010d57   Thumb Code    78  clk.o(.text)
+    CLK_EnableModuleClock                    0x00010da5   Thumb Code    44  clk.o(.text)
+    CLK_EnableCKO                            0x00010dd1   Thumb Code    40  clk.o(.text)
+    CLK_PowerDown                            0x00010df9   Thumb Code    32  clk.o(.text)
+    CLK_Idle                                 0x00010e19   Thumb Code    32  clk.o(.text)
+    CLK_GetHXTFreq                           0x00010e39   Thumb Code    20  clk.o(.text)
+    CLK_GetLXTFreq                           0x00010e4d   Thumb Code    22  clk.o(.text)
+    CLK_GetPCLK0Freq                         0x00010e63   Thumb Code    32  clk.o(.text)
+    CLK_GetPCLK1Freq                         0x00010e83   Thumb Code    32  clk.o(.text)
+    CLK_GetHCLKFreq                          0x00010ea3   Thumb Code    12  clk.o(.text)
+    CLK_GetCPUFreq                           0x00010eaf   Thumb Code    12  clk.o(.text)
+    CLK_WaitClockReady                       0x00010ebb   Thumb Code    34  clk.o(.text)
+    CLK_SetHCLK                              0x00010edd   Thumb Code   118  clk.o(.text)
+    CLK_DisablePLL                           0x00010f53   Thumb Code    20  clk.o(.text)
+    CLK_EnablePLL                            0x00010f67   Thumb Code   334  clk.o(.text)
+    CLK_SetCoreClock                         0x000110b5   Thumb Code   236  clk.o(.text)
+    CLK_SetSysTickClockSrc                   0x000111a1   Thumb Code    20  clk.o(.text)
+    CLK_EnableXtalRC                         0x000111b5   Thumb Code    18  clk.o(.text)
+    CLK_DisableXtalRC                        0x000111c7   Thumb Code    18  clk.o(.text)
+    CLK_EnableSysTick                        0x000111d9   Thumb Code    68  clk.o(.text)
+    CLK_DisableSysTick                       0x0001121d   Thumb Code    10  clk.o(.text)
+    Hard_Fault_Handler                       0x000112d3   Thumb Code    18  retarget.o(.text)
+    SendChar_ToUART                          0x000112e5   Thumb Code    44  retarget.o(.text)
+    SendChar                                 0x00011311   Thumb Code    98  retarget.o(.text)
+    GetChar                                  0x00011373   Thumb Code    44  retarget.o(.text)
+    kbhit                                    0x0001139f   Thumb Code    10  retarget.o(.text)
+    IsDebugFifoEmpty                         0x000113a9   Thumb Code    10  retarget.o(.text)
+    _ttywrch                                 0x000113b3   Thumb Code    12  retarget.o(.text)
+    fputc                                    0x000113bf   Thumb Code    16  retarget.o(.text)
+    fgetc                                    0x000113cf   Thumb Code    10  retarget.o(.text)
+    ferror                                   0x000113d9   Thumb Code     8  retarget.o(.text)
+    _sys_exit                                0x000113e1   Thumb Code    26  retarget.o(.text)
+    SYS_ClearResetSrc                        0x00011485   Thumb Code    16  sys.o(.text)
+    SYS_GetBODStatus                         0x00011495   Thumb Code    12  sys.o(.text)
+    SYS_GetResetSrc                          0x000114a1   Thumb Code     8  sys.o(.text)
+    SYS_IsRegLocked                          0x000114a9   Thumb Code    14  sys.o(.text)
+    SYS_ReadPDID                             0x000114b7   Thumb Code     8  sys.o(.text)
+    SYS_ResetChip                            0x000114bf   Thumb Code    18  sys.o(.text)
+    SYS_ResetCPU                             0x000114d1   Thumb Code    18  sys.o(.text)
+    SYS_ResetModule                          0x000114e3   Thumb Code    48  sys.o(.text)
+    SYS_EnableBOD                            0x00011513   Thumb Code    42  sys.o(.text)
+    SYS_DisableBOD                           0x0001153d   Thumb Code    18  sys.o(.text)
+    UART_ClearIntFlag                        0x000115a9   Thumb Code    80  uart.o(.text)
+    UART_Close                               0x000115f9   Thumb Code     6  uart.o(.text)
+    UART_DisableFlowCtrl                     0x000115ff   Thumb Code    10  uart.o(.text)
+    UART_DisableInt                          0x00011609   Thumb Code    62  uart.o(.text)
+    UART_EnableFlowCtrl                      0x00011647   Thumb Code    26  uart.o(.text)
+    UART_EnableInt                           0x00011661   Thumb Code    62  uart.o(.text)
+    UART_Open                                0x0001169f   Thumb Code   138  uart.o(.text)
+    UART_Read                                0x00011729   Thumb Code    50  uart.o(.text)
+    UART_SetLine_Config                      0x0001175b   Thumb Code   146  uart.o(.text)
+    UART_SetTimeoutCnt                       0x000117ed   Thumb Code    20  uart.o(.text)
+    UART_SelectIrDAMode                      0x00011801   Thumb Code   140  uart.o(.text)
+    UART_SelectRS485Mode                     0x0001188d   Thumb Code    26  uart.o(.text)
+    UART_SelectLINMode                       0x000118a7   Thumb Code    26  uart.o(.text)
+    UART_Write                               0x000118c1   Thumb Code    50  uart.o(.text)
+    SPI_Open                                 0x000119a1   Thumb Code   676  spi.o(.text)
+    SPI_Close                                0x00011c45   Thumb Code    92  spi.o(.text)
+    SPI_ClearRxFIFO                          0x00011ca1   Thumb Code    10  spi.o(.text)
+    SPI_ClearTxFIFO                          0x00011cab   Thumb Code    10  spi.o(.text)
+    SPI_DisableAutoSS                        0x00011cb5   Thumb Code    10  spi.o(.text)
+    SPI_EnableAutoSS                         0x00011cbf   Thumb Code    22  spi.o(.text)
+    SPI_SetBusClock                          0x00011cd5   Thumb Code   460  spi.o(.text)
+    SPI_SetFIFO                              0x00011ea1   Thumb Code    18  spi.o(.text)
+    SPI_GetBusClock                          0x00011eb3   Thumb Code   252  spi.o(.text)
+    SPI_EnableInt                            0x00011faf   Thumb Code   182  spi.o(.text)
+    SPI_DisableInt                           0x00012065   Thumb Code   182  spi.o(.text)
+    SPI_GetIntFlag                           0x0001211b   Thumb Code   226  spi.o(.text)
+    SPI_ClearIntFlag                         0x000121fd   Thumb Code    98  spi.o(.text)
+    SPI_GetStatus                            0x0001225f   Thumb Code   150  spi.o(.text)
+    I2S_Open                                 0x0001239d   Thumb Code   302  spi.o(.text)
+    I2S_Close                                0x000124cb   Thumb Code    10  spi.o(.text)
+    I2S_EnableInt                            0x000124d5   Thumb Code   112  spi.o(.text)
+    I2S_DisableInt                           0x00012545   Thumb Code   112  spi.o(.text)
+    I2S_EnableMCLK                           0x000125b5   Thumb Code    70  spi.o(.text)
+    I2S_DisableMCLK                          0x000125fb   Thumb Code    10  spi.o(.text)
+    I2S_SetFIFO                              0x00012605   Thumb Code    18  spi.o(.text)
+    __aeabi_memcpy                           0x0001262d   Thumb Code    36  memcpya.o(.text)
+    __aeabi_memcpy4                          0x0001262d   Thumb Code     0  memcpya.o(.text)
+    __aeabi_memcpy8                          0x0001262d   Thumb Code     0  memcpya.o(.text)
+    __aeabi_memset                           0x00012651   Thumb Code    14  memseta.o(.text)
+    __aeabi_memset4                          0x00012651   Thumb Code     0  memseta.o(.text)
+    __aeabi_memset8                          0x00012651   Thumb Code     0  memseta.o(.text)
+    __aeabi_memclr                           0x0001265f   Thumb Code     4  memseta.o(.text)
+    __aeabi_memclr4                          0x0001265f   Thumb Code     0  memseta.o(.text)
+    __aeabi_memclr8                          0x0001265f   Thumb Code     0  memseta.o(.text)
+    _memset$wrapper                          0x00012663   Thumb Code    18  memseta.o(.text)
+    memcmp                                   0x00012675   Thumb Code    26  memcmp.o(.text)
+    __aeabi_uldivmod                         0x0001268f   Thumb Code    98  uldiv.o(.text)
+    __scatterload                            0x000126f1   Thumb Code    28  init.o(.text)
+    __scatterload_rt2                        0x000126f1   Thumb Code     0  init.o(.text)
+    __aeabi_llsl                             0x00012715   Thumb Code    30  llshl.o(.text)
+    _ll_shift_l                              0x00012715   Thumb Code     0  llshl.o(.text)
+    __aeabi_llsr                             0x00012733   Thumb Code    32  llushr.o(.text)
+    _ll_ushift_r                             0x00012733   Thumb Code     0  llushr.o(.text)
+    __0printf$5                              0x00012755   Thumb Code    22  printf5.o(i.__0printf$5)
+    __1printf$5                              0x00012755   Thumb Code     0  printf5.o(i.__0printf$5)
+    __2printf                                0x00012755   Thumb Code     0  printf5.o(i.__0printf$5)
+    __scatterload_copy                       0x00012775   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x00012783   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x00012785   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    TStr__BTDeviceName                       0x00012a54   Data           6  ___main.o(.constdata)
+    T_Set_mile_acc_rate                      0x00012a5a   Data         122  ___main.o(.constdata)
+    T_Set_mile_dec_rate                      0x00012ad4   Data         122  ___main.o(.constdata)
+    T_Set_km_acc_rate                        0x00012b4e   Data         122  ___main.o(.constdata)
+    T_Set_km_dec_rate                        0x00012bc8   Data         122  ___main.o(.constdata)
+    T_SetAD8_deck                            0x00012c42   Data          60  ___main.o(.constdata)
+    T_SetAD82_deck                           0x00012c7e   Data          60  ___main.o(.constdata)
+    T_BITTable                               0x00012cba   Data          10  ___main.o(.constdata)
+    T_WarmUp                                 0x00012cc4   Data           3  ___main.o(.constdata)
+    T_CoolDown                               0x00012cc7   Data           3  ___main.o(.constdata)
+    T_spd16_km                               0x00012cca   Data         762  ___main.o(.constdata)
+    T_SetAD8                                 0x00012fc4   Data          54  ___main.o(.constdata)
+    T_TestKey                                0x00012ffa   Data           9  ___main.o(.constdata)
+    T_Reset_some_Adr_data8                   0x00013003   Data          12  ___main.o(.constdata)
+    T_Reset_Adr_data8                        0x0001300f   Data          12  ___main.o(.constdata)
+    T_7SegAddr                               0x0001301b   Data           6  ___main.o(.constdata)
+    T_7SegAddr2                              0x00013021   Data           6  ___main.o(.constdata)
+    T_7SegCharTable                          0x00013027   Data          23  ___main.o(.constdata)
+    T_send_0_spd_SS_timr                     0x0001303e   Data           9  ___main.o(.constdata)
+    T_uart_cmd_len2                          0x00013047   Data           6  ___main.o(.constdata)
+    T_uart_cmd_len3                          0x0001304d   Data           7  ___main.o(.constdata)
+    T_uart_cmd_len4                          0x00013054   Data           3  ___main.o(.constdata)
+    T_uart_cmd_len5                          0x00013057   Data           2  ___main.o(.constdata)
+    T_uart_cmd_len6                          0x00013059   Data           3  ___main.o(.constdata)
+    T_uart_cmd_len7                          0x0001305c   Data           2  ___main.o(.constdata)
+    T_uart_cmd_len8                          0x0001305e   Data           2  ___main.o(.constdata)
+    T_lgiht_level                            0x00013060   Data        1024  ___main.o(.constdata)
+    T_7SegCharTable_and                      0x00013460   Data          50  ___main.o(.constdata)
+    T_7SegCharTable_or                       0x00013492   Data          50  ___main.o(.constdata)
+    T_spd_to_line_led                        0x000134c4   Data          10  ___main.o(.constdata)
+    T_ScanLine_HeadValue                     0x000134ce   Data           2  ___main.o(.constdata)
+    T_KeyMapping                             0x000134d0   Data           9  ___main.o(.constdata)
+    T_KeyInBitMap                            0x000134da   Data          10  ___main.o(.constdata)
+    Region$$Table$$Base                      0x00013514   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x00013534   Number         0  anon$$obj.o(Region$$Table)
+    SystemCoreClock                          0x20000000   Data           4  system_m451series.o(.data)
+    CyclesPerUs                              0x20000004   Data           4  system_m451series.o(.data)
+    PllClock                                 0x20000008   Data           4  system_m451series.o(.data)
+    gau32ClkSrcTbl                           0x2000000c   Data          32  system_m451series.o(.data)
+    Test1                                    0x2000002c   Data           1  ___main.o(.data)
+    Test2                                    0x2000002d   Data           1  ___main.o(.data)
+    Test3                                    0x2000002e   Data           1  ___main.o(.data)
+    Test4                                    0x2000002f   Data           1  ___main.o(.data)
+    Test5                                    0x20000030   Data           1  ___main.o(.data)
+    Test6                                    0x20000031   Data           1  ___main.o(.data)
+    Test7                                    0x20000032   Data           1  ___main.o(.data)
+    Test8                                    0x20000033   Data           1  ___main.o(.data)
+    Test9                                    0x20000034   Data           1  ___main.o(.data)
+    Test10                                   0x20000035   Data           1  ___main.o(.data)
+    test16_10                                0x20000036   Data           2  ___main.o(.data)
+    test16_11                                0x20000038   Data           2  ___main.o(.data)
+    test16_12                                0x2000003a   Data           2  ___main.o(.data)
+    test16_13                                0x2000003c   Data           2  ___main.o(.data)
+    test16_14                                0x2000003e   Data           2  ___main.o(.data)
+    test16_15                                0x20000040   Data           2  ___main.o(.data)
+    test16_16                                0x20000042   Data           2  ___main.o(.data)
+    test16_17                                0x20000044   Data           2  ___main.o(.data)
+    test16_18                                0x20000046   Data           2  ___main.o(.data)
+    test16_19                                0x20000048   Data           2  ___main.o(.data)
+    test16_20                                0x2000004a   Data           2  ___main.o(.data)
+    RS485_test1                              0x2000004c   Data           1  ___main.o(.data)
+    test32_1                                 0x20000050   Data           4  ___main.o(.data)
+    test32_2                                 0x20000054   Data           4  ___main.o(.data)
+    test32_3                                 0x20000058   Data           4  ___main.o(.data)
+    test32_4                                 0x2000005c   Data           4  ___main.o(.data)
+    test32_5                                 0x20000060   Data           4  ___main.o(.data)
+    test32_6                                 0x20000064   Data           4  ___main.o(.data)
+    test32_7                                 0x20000068   Data           4  ___main.o(.data)
+    test32_8                                 0x2000006c   Data           4  ___main.o(.data)
+    test32_9                                 0x20000070   Data           4  ___main.o(.data)
+    test32_10                                0x20000074   Data           4  ___main.o(.data)
+    test32_11test32_12                       0x20000078   Data           4  ___main.o(.data)
+    test32_13                                0x2000007c   Data           4  ___main.o(.data)
+    test32_14                                0x20000080   Data           4  ___main.o(.data)
+    test32_15                                0x20000084   Data           4  ___main.o(.data)
+    test32_16                                0x20000088   Data           4  ___main.o(.data)
+    test32_17                                0x2000008c   Data           4  ___main.o(.data)
+    test32_18                                0x20000090   Data           4  ___main.o(.data)
+    test16_1                                 0x20000094   Data           2  ___main.o(.data)
+    test16_2                                 0x20000096   Data           2  ___main.o(.data)
+    test16_3                                 0x20000098   Data           2  ___main.o(.data)
+    test16_4                                 0x2000009a   Data           2  ___main.o(.data)
+    test16_5                                 0x2000009c   Data           2  ___main.o(.data)
+    test16_6                                 0x2000009e   Data           2  ___main.o(.data)
+    test16_7                                 0x200000a0   Data           2  ___main.o(.data)
+    test16_8                                 0x200000a2   Data           2  ___main.o(.data)
+    test16_9                                 0x200000a4   Data           2  ___main.o(.data)
+    test216_1                                0x200000a6   Data           2  ___main.o(.data)
+    test216_2                                0x200000a8   Data           2  ___main.o(.data)
+    test216_3                                0x200000aa   Data           2  ___main.o(.data)
+    test216_4                                0x200000ac   Data           2  ___main.o(.data)
+    test16_21                                0x200000ae   Data           2  ___main.o(.data)
+    test16_22                                0x200000b0   Data           2  ___main.o(.data)
+    test16_23                                0x200000b2   Data           2  ___main.o(.data)
+    test16_24                                0x200000b4   Data           2  ___main.o(.data)
+    test16_25                                0x200000b6   Data           2  ___main.o(.data)
+    test16_26                                0x200000b8   Data           2  ___main.o(.data)
+    test16_27                                0x200000ba   Data           2  ___main.o(.data)
+    test16_28                                0x200000bc   Data           2  ___main.o(.data)
+    test16_29                                0x200000be   Data           2  ___main.o(.data)
+    Test_buf1_cnt                            0x200000c0   Data           2  ___main.o(.data)
+    Test16_buf_1_cnt                         0x200000c2   Data           2  ___main.o(.data)
+    inc_home_test_level                      0x200000c4   Data           1  ___main.o(.data)
+    catch_bug_timr                           0x200000c6   Data           2  ___main.o(.data)
+    catch_bug_Flags                          0x200000c8   Data           1  ___main.o(.data)
+    aa16                                     0x200000ca   Data           2  ___main.o(.data)
+    aa162                                    0x200000cc   Data           2  ___main.o(.data)
+    aa163                                    0x200000ce   Data           2  ___main.o(.data)
+    aaDist                                   0x200000d0   Data           2  ___main.o(.data)
+    aaStr                                    0x200000d2   Data           1  ___main.o(.data)
+    bbStr                                    0x200000d3   Data           1  ___main.o(.data)
+    ccStr                                    0x200000d4   Data           1  ___main.o(.data)
+    uart_buf_cnt                             0x200000d6   Data           2  ___main.o(.data)
+    t8Data                                   0x200000d8   Data           1  ___main.o(.data)
+    t32Data                                  0x200000dc   Data           4  ___main.o(.data)
+    i2                                       0x200000e0   Data           1  ___main.o(.data)
+    FtmsFlags1                               0x200000e1   Data           1  ___main.o(.data)
+    FtmsFlags2                               0x200000e2   Data           1  ___main.o(.data)
+    Gem3_ant_powerDev_ID_cnt                 0x200000e3   Data           1  ___main.o(.data)
+    Gem3_ant_cadenceDev_ID_cnt               0x200000e4   Data           1  ___main.o(.data)
+    Gem3_ant_heartDev_ID_cnt                 0x200000e5   Data           1  ___main.o(.data)
+    Gem3_ble_powerDev_name_len               0x200000e6   Data           5  ___main.o(.data)
+    Gem3_ble_powerDev_ID_cnt                 0x200000eb   Data           1  ___main.o(.data)
+    Gem3_ble_cadenceDev_ID_cnt               0x200000ec   Data           1  ___main.o(.data)
+    Gem3_ble_heartDev_name_len               0x200000ed   Data           5  ___main.o(.data)
+    Gem3_ble_heartDev_ID_cnt                 0x200000f2   Data           1  ___main.o(.data)
+    Gem3_device_type_to_app                  0x200000f3   Data           1  ___main.o(.data)
+    Gem3_sds_rx_len                          0x200000f4   Data           1  ___main.o(.data)
+    Gem3_sds_rx_len0                         0x200000f5   Data           1  ___main.o(.data)
+    Gem3_serial_rx_pkg_cnt                   0x200000f6   Data           1  ___main.o(.data)
+    p1                                       0x200000f8   Data           4  ___main.o(.data)
+    p2                                       0x200000fc   Data           4  ___main.o(.data)
+    p3                                       0x20000100   Data           4  ___main.o(.data)
+    p4                                       0x20000104   Data           4  ___main.o(.data)
+    p5                                       0x20000108   Data           4  ___main.o(.data)
+    ptemp                                    0x2000010c   Data           4  ___main.o(.data)
+    Gem3Ver                                  0x20000110   Data           3  ___main.o(.data)
+    _ck                                      0x20000113   Data           5  ___main.o(.data)
+    MyZone                                   0x20000118   Data           6  ___main.o(.data)
+    Gem3Flag0                                0x2000011e   Data           1  ___main.o(.data)
+    Gem3Flag1                                0x2000011f   Data           1  ___main.o(.data)
+    Gem3Flag2                                0x20000120   Data           1  ___main.o(.data)
+    app_status_Flag0                         0x20000121   Data           1  ___main.o(.data)
+    app_status_Flag1                         0x20000122   Data           1  ___main.o(.data)
+    app_status_Flag2                         0x20000123   Data           1  ___main.o(.data)
+    rsp_app_Flag0                            0x20000124   Data           1  ___main.o(.data)
+    rsp_app_Flag1                            0x20000125   Data           1  ___main.o(.data)
+    app_belt_state_d0                        0x20000126   Data           1  ___main.o(.data)
+    app_belt_state_d1                        0x20000127   Data           1  ___main.o(.data)
+    app_delay_in_use_time                    0x20000128   Data           1  ___main.o(.data)
+    ant_status_Flag0                         0x20000129   Data           1  ___main.o(.data)
+    ant_status_Flag1                         0x2000012a   Data           1  ___main.o(.data)
+    ble_status_Flag0                         0x2000012b   Data           1  ___main.o(.data)
+    ble_status_Flag1                         0x2000012c   Data           1  ___main.o(.data)
+    ble_status_Flag2                         0x2000012d   Data           1  ___main.o(.data)
+    connect_HR_ant_or_ble                    0x2000012e   Data           1  ___main.o(.data)
+    connect_power_ant_or_ble                 0x2000012f   Data           1  ___main.o(.data)
+    disconnect_HR_ant_or_ble                 0x20000130   Data           1  ___main.o(.data)
+    disconnect_power_ant_or_ble              0x20000131   Data           1  ___main.o(.data)
+    scan_ant_ble_device_time                 0x20000132   Data           1  ___main.o(.data)
+    chk_ant_ble_connect_time                 0x20000133   Data           1  ___main.o(.data)
+    chk_ant_ble_disconnect_time              0x20000134   Data           1  ___main.o(.data)
+    gem3_watt                                0x20000138   Data           4  ___main.o(.data)
+    gem3_rpm                                 0x2000013c   Data           4  ___main.o(.data)
+    gem3_crank_revo                          0x20000140   Data           4  ___main.o(.data)
+    gem3_crank_revo_old                      0x20000144   Data           4  ___main.o(.data)
+    gem3_crank_time                          0x20000148   Data           4  ___main.o(.data)
+    gem3_crank_time_old                      0x2000014c   Data           4  ___main.o(.data)
+    gem3_21007_crank_time                    0x20000150   Data           1  ___main.o(.data)
+    gem3_rpm2                                0x20000154   Data           4  ___main.o(.data)
+    gem3_rpm3                                0x20000158   Data           4  ___main.o(.data)
+    gem3_cmd_err_cnt                         0x2000015c   Data           1  ___main.o(.data)
+    ctrl_gem3_flow                           0x2000015d   Data           1  ___main.o(.data)
+    init_gem3_flow                           0x2000015e   Data           1  ___main.o(.data)
+    ping_gem3_cnt                            0x2000015f   Data           1  ___main.o(.data)
+    ping_gem3_ok_cnt                         0x20000160   Data           1  ___main.o(.data)
+    idle_gem3_flow                           0x20000161   Data           1  ___main.o(.data)
+    gem3_flow_err_cnt                        0x20000162   Data           1  ___main.o(.data)
+    gem3_flow_cmd_delay                      0x20000164   Data           2  ___main.o(.data)
+    gem3_enable_adver_delay                  0x20000166   Data           1  ___main.o(.data)
+    gem3_wait_HR_connect_delay               0x20000167   Data           1  ___main.o(.data)
+    gem3_wait_power_connect_delay            0x20000168   Data           1  ___main.o(.data)
+    gem3_disconnect_HR_device_cnt            0x20000169   Data           1  ___main.o(.data)
+    gem3_disconnect_power_device_cnt         0x2000016a   Data           1  ___main.o(.data)
+    Heart                                    0x2000016b   Data           6  ___main.o(.data)
+    nameT                                    0x20000171   Data           8  ___main.o(.data)
+    str_flag1                                0x20000179   Data           1  ___main.o(.data)
+    str_flag2                                0x2000017a   Data           1  ___main.o(.data)
+    str_priority_flag                        0x2000017b   Data           1  ___main.o(.data)
+    dot_str_flag1                            0x2000017c   Data           1  ___main.o(.data)
+    DisplayChangeFlags                       0x2000017d   Data           1  ___main.o(.data)
+    DisplayChangeFlags1                      0x2000017e   Data           1  ___main.o(.data)
+    DisplayChangeFlags2                      0x2000017f   Data           1  ___main.o(.data)
+    DisplayChangeFlags3                      0x20000180   Data           1  ___main.o(.data)
+    DisplayChangeFlags4                      0x20000181   Data           1  ___main.o(.data)
+    DisplayChangeFlags5                      0x20000182   Data           1  ___main.o(.data)
+    flash_flag1                              0x20000183   Data           1  ___main.o(.data)
+    flash_flag2                              0x20000184   Data           1  ___main.o(.data)
+    TwinTime                                 0x20000185   Data           1  ___main.o(.data)
+    seg_string_buf_idx                       0x20000186   Data           1  ___main.o(.data)
+    seg_string_buf_flash_idx                 0x20000187   Data           1  ___main.o(.data)
+    seg_string_chg_timr                      0x20000188   Data           1  ___main.o(.data)
+    seg_string_timr                          0x20000189   Data           1  ___main.o(.data)
+    seg_string_num                           0x2000018a   Data           1  ___main.o(.data)
+    seg_string_priority                      0x2000018b   Data           1  ___main.o(.data)
+    TestIndex                                0x2000018c   Data           1  ___main.o(.data)
+    SegAddr                                  0x2000018d   Data           1  ___main.o(.data)
+    SegData                                  0x2000018e   Data           2  ___main.o(.data)
+    one_string_Num                           0x20000190   Data           1  ___main.o(.data)
+    hiit_dot_start_line                      0x20000191   Data           1  ___main.o(.data)
+    hiit_dot_flash_line                      0x20000192   Data           1  ___main.o(.data)
+    hiit_flash_sprint_no                     0x20000193   Data           1  ___main.o(.data)
+    hiit_flash_sprint_time                   0x20000194   Data           1  ___main.o(.data)
+    Taddr                                    0x20000198   Data           4  ___main.o(.data)
+    Saddr                                    0x2000019c   Data           4  ___main.o(.data)
+    summary_auto_scan_timr                   0x200001a0   Data           1  ___main.o(.data)
+    factory_flag                             0x200001a1   Data           1  ___main.o(.data)
+    engineer_flag                            0x200001a2   Data           1  ___main.o(.data)
+    Range                                    0x200001a3   Data           1  ___main.o(.data)
+    Range2                                   0x200001a4   Data           1  ___main.o(.data)
+    acc_temp                                 0x200001a5   Data           1  ___main.o(.data)
+    dec_temp                                 0x200001a6   Data           1  ___main.o(.data)
+    spd_M_max                                0x200001a7   Data           1  ___main.o(.data)
+    spd_E_max                                0x200001a8   Data           1  ___main.o(.data)
+    spd_M_min                                0x200001a9   Data           1  ___main.o(.data)
+    spd_E_min                                0x200001aa   Data           1  ___main.o(.data)
+    eeprom_err_cnt                           0x200001ab   Data           1  ___main.o(.data)
+    err_string_Num                           0x200001ac   Data           1  ___main.o(.data)
+    eng_mode_250ms                           0x200001ad   Data           1  ___main.o(.data)
+    StatusFlags                              0x200001ae   Data           1  ___main.o(.data)
+    system_flag1                             0x200001af   Data           1  ___main.o(.data)
+    system_flag2                             0x200001b0   Data           1  ___main.o(.data)
+    system_flag3                             0x200001b1   Data           1  ___main.o(.data)
+    lwr_err_flag                             0x200001b2   Data           1  ___main.o(.data)
+    err_flag                                 0x200001b3   Data           1  ___main.o(.data)
+    flash_unit_data                          0x200001b4   Data           1  ___main.o(.data)
+    safty_timer                              0x200001b6   Data           2  ___main.o(.data)
+    system_err_code                          0x200001b8   Data           1  ___main.o(.data)
+    _100us                                   0x200001b9   Data           1  ___main.o(.data)
+    _100us2                                  0x200001ba   Data           1  ___main.o(.data)
+    _2msec                                   0x200001bb   Data           1  ___main.o(.data)
+    _2msec2                                  0x200001bc   Data           1  ___main.o(.data)
+    _6msec                                   0x200001bd   Data           1  ___main.o(.data)
+    _10msec                                  0x200001be   Data           1  ___main.o(.data)
+    _250msec                                 0x200001bf   Data           1  ___main.o(.data)
+    _250msec2                                0x200001c0   Data           1  ___main.o(.data)
+    temperature_cnt                          0x200001c2   Data           2  ___main.o(.data)
+    cal_inc_state                            0x200001c4   Data           1  ___main.o(.data)
+    update_result                            0x200001c8   Data           4  ___main.o(.data)
+    update_ver                               0x200001cc   Data           4  ___main.o(.data)
+    spd_max_Hz                               0x200001d0   Data           2  ___main.o(.data)
+    spd_acc_rate                             0x200001d2   Data           2  ___main.o(.data)
+    spd_dec_rate                             0x200001d4   Data           2  ___main.o(.data)
+    unit                                     0x200001d6   Data           2  ___main.o(.data)
+    inc_max_AD                               0x200001d8   Data           2  ___main.o(.data)
+    inc_min_AD                               0x200001da   Data           2  ___main.o(.data)
+    dec_max_AD                               0x200001dc   Data           2  ___main.o(.data)
+    dec_min_AD                               0x200001de   Data           2  ___main.o(.data)
+    start_key_cnt                            0x200001e0   Data           1  ___main.o(.data)
+    start_key_time                           0x200001e1   Data           1  ___main.o(.data)
+    spd_inc_key_delay                        0x200001e2   Data           1  ___main.o(.data)
+    inc_key_check                            0x200001e3   Data           1  ___main.o(.data)
+    key_delay                                0x200001e4   Data           1  ___main.o(.data)
+    beep_flag1                               0x200001e5   Data           1  ___main.o(.data)
+    beep_flag2                               0x200001e6   Data           1  ___main.o(.data)
+    BeepTime                                 0x200001e7   Data           1  ___main.o(.data)
+    BeepCnt2                                 0x200001e8   Data           1  ___main.o(.data)
+    Beep_delay_cnt                           0x200001e9   Data           1  ___main.o(.data)
+    Beep_3sec_cnt                            0x200001ea   Data           1  ___main.o(.data)
+    select_flag                              0x200001eb   Data           1  ___main.o(.data)
+    ftest_flag                               0x200001ec   Data           1  ___main.o(.data)
+    set_data_temp16                          0x200001ee   Data           2  ___main.o(.data)
+    set_data_temp8                           0x200001f0   Data           1  ___main.o(.data)
+    show_set_data_selt                       0x200001f1   Data           1  ___main.o(.data)
+    max_data_temp                            0x200001f2   Data           2  ___main.o(.data)
+    min_data_temp                            0x200001f4   Data           2  ___main.o(.data)
+    default_data_temp                        0x200001f6   Data           2  ___main.o(.data)
+    MeterTime                                0x200001f8   Data           2  ___main.o(.data)
+    inc_avg                                  0x200001fa   Data           1  ___main.o(.data)
+    inc_avg_timer                            0x200001fb   Data           1  ___main.o(.data)
+    inc_avg_cnt                              0x200001fc   Data           4  ___main.o(.data)
+    inc_avg_data                             0x20000200   Data           4  ___main.o(.data)
+    mode_flag                                0x20000204   Data           1  ___main.o(.data)
+    main_flag1                               0x20000205   Data           1  ___main.o(.data)
+    main_flag2                               0x20000206   Data           1  ___main.o(.data)
+    set_table_select                         0x20000207   Data           1  ___main.o(.data)
+    set_table_select_idx                     0x20000208   Data           1  ___main.o(.data)
+    set_table_select_idx_old                 0x20000209   Data           1  ___main.o(.data)
+    set_select                               0x2000020a   Data           1  ___main.o(.data)
+    FTest_cnt                                0x2000020b   Data           1  ___main.o(.data)
+    THR_cnt                                  0x2000020c   Data           1  ___main.o(.data)
+    action_setting1                          0x2000020d   Data           1  ___main.o(.data)
+    MainMode                                 0x2000020e   Data           1  ___main.o(.data)
+    SaveFlag                                 0x2000020f   Data           1  ___main.o(.data)
+    warm_play_cool_timr                      0x20000210   Data           1  ___main.o(.data)
+    incline_flag                             0x20000211   Data           1  ___main.o(.data)
+    incline_flag1                            0x20000212   Data           1  ___main.o(.data)
+    incline_flag2                            0x20000213   Data           1  ___main.o(.data)
+    inc_ad_sum1                              0x20000214   Data           2  ___main.o(.data)
+    inc_ad_reg_cnt                           0x20000216   Data           1  ___main.o(.data)
+    inc_timr                                 0x20000218   Data           2  ___main.o(.data)
+    inc_timr_up_temp                         0x2000021a   Data           2  ___main.o(.data)
+    inc_timr_down_temp                       0x2000021c   Data           2  ___main.o(.data)
+    inc_timr_old                             0x2000021e   Data           2  ___main.o(.data)
+    inc_timr_target                          0x20000220   Data           2  ___main.o(.data)
+    inc_max                                  0x20000222   Data           1  ___main.o(.data)
+    inc_chg_UpDown_timr                      0x20000224   Data           2  ___main.o(.data)
+    inc_7Seg_timr                            0x20000226   Data           1  ___main.o(.data)
+    inc_state                                0x20000227   Data           1  ___main.o(.data)
+    inc_highest_ad                           0x20000228   Data           2  ___main.o(.data)
+    inc_lowest_ad                            0x2000022a   Data           2  ___main.o(.data)
+    inc_ad_stop_diff                         0x2000022c   Data           2  ___main.o(.data)
+    inc_ad_diff_div2                         0x2000022e   Data           2  ___main.o(.data)
+    inc_ad_chg_timr                          0x20000230   Data           2  ___main.o(.data)
+    inc_err_cnt                              0x20000232   Data           2  ___main.o(.data)
+    inc1_ad_sum1                             0x20000234   Data           4  ___main.o(.data)
+    incline2_flag                            0x20000238   Data           1  ___main.o(.data)
+    incline2_flag2                           0x20000239   Data           1  ___main.o(.data)
+    inc2_ad_delay                            0x2000023a   Data           1  ___main.o(.data)
+    inc2_chg_UpDown_timr                     0x2000023c   Data           2  ___main.o(.data)
+    inc2_highest_ad                          0x2000023e   Data           2  ___main.o(.data)
+    inc2_lowest_ad                           0x20000240   Data           2  ___main.o(.data)
+    inc2_ad_stop_diff                        0x20000242   Data           2  ___main.o(.data)
+    inc2_ad_diff_div2                        0x20000244   Data           2  ___main.o(.data)
+    inc2_ad_chg_timr                         0x20000246   Data           2  ___main.o(.data)
+    inc2_err_cnt                             0x20000248   Data           2  ___main.o(.data)
+    inc2_state                               0x2000024a   Data           1  ___main.o(.data)
+    chg_spd_run_way                          0x2000024b   Data           1  ___main.o(.data)
+    real_speed                               0x2000024c   Data           2  ___main.o(.data)
+    real_speed_10m                           0x2000024e   Data           2  ___main.o(.data)
+    avg_speed_1mm                            0x20000250   Data           4  ___main.o(.data)
+    real_dist_mm                             0x20000254   Data           4  ___main.o(.data)
+    avg_watts                                0x20000258   Data           2  ___main.o(.data)
+    watts                                    0x2000025a   Data           2  ___main.o(.data)
+    avg_watt_sum                             0x2000025c   Data           4  ___main.o(.data)
+    avg_watt_cnt                             0x20000260   Data           4  ___main.o(.data)
+    real_rpm                                 0x20000264   Data           2  ___main.o(.data)
+    avg_rpm                                  0x20000266   Data           2  ___main.o(.data)
+    avg_rpm_sum                              0x20000268   Data           4  ___main.o(.data)
+    avg_rpm_cnt                              0x2000026c   Data           4  ___main.o(.data)
+    t_reed_switch_rpm_cnt                    0x20000270   Data           1  ___main.o(.data)
+    reed_switch_rpm_total                    0x20000272   Data           2  ___main.o(.data)
+    reed_switch_rpm                          0x20000274   Data           2  ___main.o(.data)
+    reed_switch_rpm_display                  0x20000276   Data           2  ___main.o(.data)
+    reed_switch_rpm_i                        0x20000278   Data           1  ___main.o(.data)
+    reed_switch_1ms_cnt                      0x2000027a   Data           2  ___main.o(.data)
+    reed_switch_hi_low_cnt_for_cal           0x2000027c   Data           1  ___main.o(.data)
+    reed_switch_hi_low_cnt_for_cal_old       0x2000027d   Data           1  ___main.o(.data)
+    reed_switch_hi_low_cnt                   0x2000027e   Data           1  ___main.o(.data)
+    reed_switch_cnt_for_cal                  0x20000280   Data           2  ___main.o(.data)
+    reed_switch_cnt_for_cal_old              0x20000282   Data           2  ___main.o(.data)
+    tatal_angle_gap                          0x20000284   Data           2  ___main.o(.data)
+    reed_switch_true_speed16                 0x20000286   Data           2  ___main.o(.data)
+    reed_switch_distance_cnt                 0x20000288   Data           1  ___main.o(.data)
+    reed_switch_cnt_for_spd_delay            0x2000028a   Data           2  ___main.o(.data)
+    reed_switch_hi_low_for_spd_delay         0x2000028c   Data           1  ___main.o(.data)
+    reed_switch_capture_flags                0x2000028d   Data           1  ___main.o(.data)
+    spd_flag                                 0x2000028e   Data           1  ___main.o(.data)
+    speed_flag                               0x2000028f   Data           1  ___main.o(.data)
+    speed_flag2                              0x20000290   Data           1  ___main.o(.data)
+    SpeedOrderOut                            0x20000291   Data           1  ___main.o(.data)
+    SpeedOrderCounter                        0x20000292   Data           2  ___main.o(.data)
+    SpeedMinOrder                            0x20000294   Data           1  ___main.o(.data)
+    TestSpeedCounter                         0x20000295   Data           1  ___main.o(.data)
+    TopSpd8                                  0x20000296   Data           1  ___main.o(.data)
+    top_spd_min                              0x20000297   Data           1  ___main.o(.data)
+    top_spd_max                              0x20000298   Data           1  ___main.o(.data)
+    top_spd16_tmp                            0x2000029a   Data           2  ___main.o(.data)
+    real_rpm_raw                             0x2000029c   Data           2  ___main.o(.data)
+    real_rpm_raw_to_console                  0x200002a0   Data           4  ___main.o(.data)
+    real_rpm_raw_to_console_sum              0x200002a4   Data           4  ___main.o(.data)
+    real_rpm_raw_to_console_buf_cnt          0x200002a8   Data           1  ___main.o(.data)
+    real_speed_temp                          0x200002ac   Data           4  ___main.o(.data)
+    spd_cool_time                            0x200002b0   Data           2  ___main.o(.data)
+    time_flag                                0x200002b2   Data           1  ___main.o(.data)
+    OdoMeter                                 0x200002b4   Data           8  ___main.o(.data)
+    OdometerTemp                             0x200002bc   Data           4  ___main.o(.data)
+    cool_down_time                           0x200002c0   Data           1  ___main.o(.data)
+    warm_up_time                             0x200002c1   Data           1  ___main.o(.data)
+    TempDist16                               0x200002c4   Data           4  ___main.o(.data)
+    dist_seg_for_led_cnt                     0x200002c8   Data           4  ___main.o(.data)
+    dist_seg_for_led_cnt_org                 0x200002cc   Data           4  ___main.o(.data)
+    dist_seg_for_led_cnt_elapsed             0x200002d0   Data           4  ___main.o(.data)
+    dist_spi_led_cnt                         0x200002d4   Data           1  ___main.o(.data)
+    dist_spi_led_cnt_old                     0x200002d5   Data           1  ___main.o(.data)
+    dist_spi_led_cnt_delay                   0x200002d6   Data           1  ___main.o(.data)
+    vertical                                 0x200002d8   Data           4  ___main.o(.data)
+    vertical_10cm                            0x200002dc   Data           4  ___main.o(.data)
+    ble_TTsec                                0x200002e0   Data           2  ___main.o(.data)
+    ble_distance                             0x200002e2   Data           2  ___main.o(.data)
+    rs485_flag                               0x200002e4   Data           1  ___main.o(.data)
+    rs485_flag2                              0x200002e5   Data           1  ___main.o(.data)
+    rs485_flag3                              0x200002e6   Data           1  ___main.o(.data)
+    rs485_flag4                              0x200002e7   Data           1  ___main.o(.data)
+    rs485_flag5                              0x200002e8   Data           1  ___main.o(.data)
+    rs485_1set_flag                          0x200002e9   Data           1  ___main.o(.data)
+    rs485_1set_flag2                         0x200002ea   Data           1  ___main.o(.data)
+    rs485_rm_status                          0x200002eb   Data           1  ___main.o(.data)
+    rs485_cal_inc_ctrl                       0x200002ec   Data           1  ___main.o(.data)
+    rs485_brake_level                        0x200002ed   Data           1  ___main.o(.data)
+    rs485_acc_rate                           0x200002ee   Data           2  ___main.o(.data)
+    rs485_dec_rate                           0x200002f0   Data           2  ___main.o(.data)
+    rs485_motor_state                        0x200002f2   Data           2  ___main.o(.data)
+    rs485_acc_rate_backup                    0x200002f4   Data           2  ___main.o(.data)
+    rs485_dec_rate_backup                    0x200002f6   Data           2  ___main.o(.data)
+    rs485_control_state                      0x200002f8   Data           2  ___main.o(.data)
+    rs485_inc_cal_state                      0x200002fa   Data           1  ___main.o(.data)
+    rs485_init_state                         0x200002fb   Data           1  ___main.o(.data)
+    rs485_err_code                           0x200002fc   Data           2  ___main.o(.data)
+    rs485_err_code_temp                      0x200002fe   Data           2  ___main.o(.data)
+    motor_2000H_cmd                          0x20000300   Data           2  ___main.o(.data)
+    rs485_cmd_format                         0x20000302   Data           1  ___main.o(.data)
+    rs485_cmd_format_err                     0x20000303   Data           1  ___main.o(.data)
+    rs485_inc_up_dowm_respond                0x20000304   Data           1  ___main.o(.data)
+    rs485_chgable_para_cmd                   0x20000305   Data           1  ___main.o(.data)
+    rs485_no_resp_timer                      0x20000306   Data           1  ___main.o(.data)
+    chk_respond_cmd                          0x20000307   Data           1  ___main.o(.data)
+    Tx_trans_delay                           0x20000308   Data           1  ___main.o(.data)
+    speed_PG_err_timr                        0x20000309   Data           1  ___main.o(.data)
+    PG_err_H_page_timr                       0x2000030a   Data           1  ___main.o(.data)
+    inverter_amp                             0x2000030c   Data           2  ___main.o(.data)
+    inverter_H_page                          0x2000030e   Data           2  ___main.o(.data)
+    inverter_set_Hz                          0x20000310   Data           2  ___main.o(.data)
+    inverter_inc_value                       0x20000312   Data           2  ___main.o(.data)
+    motor_run_step                           0x20000314   Data           1  ___main.o(.data)
+    motor_stop_step                          0x20000315   Data           1  ___main.o(.data)
+    motor_state                              0x20000316   Data           1  ___main.o(.data)
+    rs485_err_37_timr                        0x20000318   Data           2  ___main.o(.data)
+    rs485_err_35_timr                        0x2000031a   Data           2  ___main.o(.data)
+    rs485_err_01_timr                        0x2000031c   Data           2  ___main.o(.data)
+    rs485_err_14_timr                        0x2000031e   Data           2  ___main.o(.data)
+    rs485_err_33_timr                        0x20000320   Data           2  ___main.o(.data)
+    rs485_err_21_timr                        0x20000322   Data           2  ___main.o(.data)
+    cmd_switch                               0x20000324   Data           1  ___main.o(.data)
+    no_rx_485_timr_cnt                       0x20000325   Data           1  ___main.o(.data)
+    rx_crc                                   0x20000326   Data           2  ___main.o(.data)
+    rx_buf_crc_16                            0x20000328   Data           2  ___main.o(.data)
+    i0                                       0x2000032a   Data           1  ___main.o(.data)
+    i0_split                                 0x2000032b   Data           1  ___main.o(.data)
+    Ridx                                     0x2000032c   Data           1  ___main.o(.data)
+    Ridx2                                    0x2000032d   Data           1  ___main.o(.data)
+    cali_inverter_step                       0x2000032e   Data           1  ___main.o(.data)
+    set_inverter_000Ch                       0x2000032f   Data           1  ___main.o(.data)
+    cali_inverter_timer                      0x20000330   Data           2  ___main.o(.data)
+    inverter_000Ch_data                      0x20000332   Data           2  ___main.o(.data)
+    inverter_212Eh_data                      0x20000334   Data           2  ___main.o(.data)
+    UARTFlag1                                0x20000336   Data           1  ___main.o(.data)
+    ValueIndex_Isr                           0x20000337   Data           1  ___main.o(.data)
+    ValueIndex                               0x20000338   Data           1  ___main.o(.data)
+    KeyFlag1                                 0x20000339   Data           1  ___main.o(.data)
+    KeyFlag2                                 0x2000033a   Data           1  ___main.o(.data)
+    KeypadFlag                               0x2000033b   Data           1  ___main.o(.data)
+    num_point_key                            0x2000033c   Data           1  ___main.o(.data)
+    ContinuousTime                           0x2000033d   Data           1  ___main.o(.data)
+    R_HoldTime_Unit                          0x2000033e   Data           1  ___main.o(.data)
+    clr_key_cnt                              0x2000033f   Data           1  ___main.o(.data)
+    keaypad_set_spd_timr                     0x20000340   Data           1  ___main.o(.data)
+    key_test_check_sum                       0x20000344   Data           4  ___main.o(.data)
+    key_test_counter                         0x20000348   Data           4  ___main.o(.data)
+    key_test_check_sum1                      0x2000034c   Data           4  ___main.o(.data)
+    key_test_counter1                        0x20000350   Data           4  ___main.o(.data)
+    _Single                                  0x20000354   Data           1  ___main.o(.data)
+    _10                                      0x20000355   Data           1  ___main.o(.data)
+    _100                                     0x20000356   Data           1  ___main.o(.data)
+    _1000                                    0x20000357   Data           1  ___main.o(.data)
+    _10000                                   0x20000358   Data           1  ___main.o(.data)
+    _1BCDData                                0x20000359   Data           1  ___main.o(.data)
+    _2BCDData                                0x2000035a   Data           2  ___main.o(.data)
+    system_test_flag1                        0x2000035c   Data           1  ___main.o(.data)
+    reciprocal_reset                         0x2000035d   Data           1  ___main.o(.data)
+    ur_ITE_timeout                           0x2000035e   Data           2  ___main.o(.data)
+    csafe_show_word                          0x20000360   Data           1  ___main.o(.data)
+    Rx3_idx                                  0x20000361   Data           1  ___main.o(.data)
+    Tx3_idx                                  0x20000362   Data           1  ___main.o(.data)
+    TxWaitRxCnt3                             0x20000363   Data           1  ___main.o(.data)
+    u3_rx_gap_timr                           0x20000364   Data           2  ___main.o(.data)
+    u3_rx_gap_timr_old                       0x20000366   Data           2  ___main.o(.data)
+    u3_rx_buf_cnt                            0x20000368   Data           2  ___main.o(.data)
+    u3_cmd_len_return                        0x2000036a   Data           1  ___main.o(.data)
+    uart3_rx_cmd                             0x2000036b   Data           1  ___main.o(.data)
+    uart3_tx_cmd                             0x2000036c   Data           1  ___main.o(.data)
+    u3_rspFlags                              0x2000036d   Data           1  ___main.o(.data)
+    u3_rspFlags2                             0x2000036e   Data           1  ___main.o(.data)
+    u3_rspFlags3                             0x2000036f   Data           1  ___main.o(.data)
+    u3_rspFlags4                             0x20000370   Data           1  ___main.o(.data)
+    ITE_Flags                                0x20000371   Data           1  ___main.o(.data)
+    ur_ITE_spd_max_hz                        0x20000372   Data           2  ___main.o(.data)
+    ur_ITE_flash_acc_rate                    0x20000374   Data           2  ___main.o(.data)
+    ur_ITE_flash_dec_rate                    0x20000376   Data           2  ___main.o(.data)
+    ur_ITE_inc2_AD                           0x20000378   Data           2  ___main.o(.data)
+    ur_ITE_inc_AD                            0x2000037a   Data           2  ___main.o(.data)
+    ur_ITE_inc2_AD_old                       0x2000037c   Data           2  ___main.o(.data)
+    ur_ITE_inc_AD_old                        0x2000037e   Data           2  ___main.o(.data)
+    ur_ITE_spd_hz                            0x20000380   Data           2  ___main.o(.data)
+    ur_ITE_spd_hz_old                        0x20000382   Data           2  ___main.o(.data)
+    ur_ITE_spd_mode                          0x20000384   Data           1  ___main.o(.data)
+    ur_ITE_inc_mode                          0x20000385   Data           1  ___main.o(.data)
+    ur_ITE_inc2_mode                         0x20000386   Data           1  ___main.o(.data)
+    ur_ITE_MainMode                          0x20000387   Data           1  ___main.o(.data)
+    ur_ITE_ctrl_brake                        0x20000388   Data           1  ___main.o(.data)
+    ur_ITE_acc_rate                          0x2000038a   Data           2  ___main.o(.data)
+    ur_ITE_dec_rate                          0x2000038c   Data           2  ___main.o(.data)
+    ur_ITE_clr_err1                          0x2000038e   Data           1  ___main.o(.data)
+    ur_ITE_clr_err2                          0x2000038f   Data           1  ___main.o(.data)
+    ur_ITE_en_reset                          0x20000390   Data           1  ___main.o(.data)
+    ur_ITE_en_EUP                            0x20000391   Data           1  ___main.o(.data)
+    ur_ITE_unit                              0x20000392   Data           1  ___main.o(.data)
+    ur_ITE_ldrom_stop                        0x20000393   Data           1  ___main.o(.data)
+    ur_ITE_ctrl_timeout                      0x20000394   Data           1  ___main.o(.data)
+    ur_ITE_ctrl_test                         0x20000395   Data           1  ___main.o(.data)
+    ur_ITE_ctrl_inc_cal                      0x20000396   Data           1  ___main.o(.data)
+    spi_led_flag1                            0x20000397   Data           1  ___main.o(.data)
+    spi_tx_data_cnt                          0x20000398   Data           2  ___main.o(.data)
+    spi2_tx_data_cnt                         0x2000039a   Data           2  ___main.o(.data)
+    spi2_tx_data_cnt2                        0x2000039c   Data           2  ___main.o(.data)
+    spi_rx_data_cnt                          0x2000039e   Data           2  ___main.o(.data)
+    spi_tx_data_cnt_max                      0x200003a0   Data           2  ___main.o(.data)
+    spi_led_state                            0x200003a2   Data           1  ___main.o(.data)
+    spi_led_test_state                       0x200003a3   Data           1  ___main.o(.data)
+    spi_led_test_state2                      0x200003a4   Data           1  ___main.o(.data)
+    IEC60335_err_flags                       0x200003a5   Data           1  ___main.o(.data)
+    IEC_chk_flags                            0x200003a6   Data           1  ___main.o(.data)
+    IEC_chk_ram_8b                           0x200003a7   Data           1  ___main.o(.data)
+    IEC_chk_ram_16b                          0x200003a8   Data           2  ___main.o(.data)
+    IEC_chk_ram_32b                          0x200003ac   Data           4  ___main.o(.data)
+    IEC60335_chk_clk_cnt                     0x200003b0   Data           2  ___main.o(.data)
+    IEC60335_chk_clk_cnt_buf_idx             0x200003b2   Data           1  ___main.o(.data)
+    CPUTestPass                              0x200003b3   Data           1  ___main.o(.data)
+    KNOWN_CRC                                0x200003b4   Data           1  ___main.o(.data)
+    u32Time1Cnt                              0x200003b8   Data           4  ___main.o(.data)
+    u32SysTickCnt                            0x200003bc   Data           4  ___main.o(.data)
+    u32Timer0Cnt                             0x200003c0   Data           4  ___main.o(.data)
+    u32TimerRatio                            0x200003c4   Data           4  ___main.o(.data)
+    u32TimeDevation                          0x200003c8   Data           4  ___main.o(.data)
+    RAMStartAddr                             0x200003cc   Data           4  ___main.o(.data)
+    RAMEndAddr                               0x200003d0   Data           4  ___main.o(.data)
+    RAM_cnt                                  0x200003d4   Data           4  ___main.o(.data)
+    RAM_march_C_X_cnt                        0x200003d8   Data           1  ___main.o(.data)
+    RAMCurrentAddr                           0x200003dc   Data           4  ___main.o(.data)
+    safety_test2_RAM_start_addr              0x200003e0   Data           4  ___main.o(.data)
+    safety_test2_RAM_end_addr                0x200003e4   Data           4  ___main.o(.data)
+    i_Flash_Test                             0x200003e8   Data           4  ___main.o(.data)
+    CRC_s_Flash_Test                         0x200003ec   Data           1  ___main.o(.data)
+    cPtr_Flash_Test                          0x200003f0   Data           4  ___main.o(.data)
+    StartAddr_Flash_Test                     0x200003f4   Data           4  ___main.o(.data)
+    RAMTestPass                              0x200003f8   Data           4  ___main.o(.data)
+    IEC_chk_IO_erp_cnt                       0x200003fc   Data           1  ___main.o(.data)
+    IEC_chk_IO_sw_cnt                        0x200003fd   Data           1  ___main.o(.data)
+    IEC_test_ram1                            0x20000400   Data           4  ___main.o(.data)
+    IEC_test_ram2                            0x20000404   Data           4  ___main.o(.data)
+    tx_handler_t                             0x20000408   Data           4  ___main.o(.data)
+    gem3RxBitIntervalCnt                     0x2000040c   Data           1  ___main.o(.data)
+    gem3TimeOutCounter                       0x2000040d   Data           1  ___main.o(.data)
+    gem3_evthandle                           0x20000410   Data           4  ___main.o(.data)
+    TStr__ManufactName                       0x20000414   Data           9  ___main.o(.data)
+    TStr__ModelNum                           0x2000041d   Data           8  ___main.o(.data)
+    TStr__SerialNum                          0x20000425   Data           8  ___main.o(.data)
+    TStr__HWVer                              0x2000042d   Data           6  ___main.o(.data)
+    TStr__FWVer                              0x20000433   Data           6  ___main.o(.data)
+    g_u32comRbytes                           0x2000043c   Data           4  ___main.o(.data)
+    g_u32comRhead                            0x20000440   Data           4  ___main.o(.data)
+    g_u32comRtail                            0x20000444   Data           4  ___main.o(.data)
+    g_bWait                                  0x20000448   Data           4  ___main.o(.data)
+    __stdout                                 0x2000044c   Data           4  retarget.o(.data)
+    __stdin                                  0x20000450   Data           4  retarget.o(.data)
+    Test_buf1                                0x20000458   Data          10  ___main.o(.bss)
+    Test16_buf_1                             0x20000462   Data         400  ___main.o(.bss)
+    Test16_buf_2                             0x200005f2   Data         400  ___main.o(.bss)
+    Test16_buf_3                             0x20000782   Data         400  ___main.o(.bss)
+    gem3_notify_buff                         0x20000912   Data          10  ___main.o(.bss)
+    uart_buf                                 0x2000091c   Data        2000  ___main.o(.bss)
+    Gem3_ant_powerDev_ID                     0x200010ec   Data          20  ___main.o(.bss)
+    Gem3_ant_cadenceDev_ID                   0x20001100   Data          20  ___main.o(.bss)
+    Gem3_ant_heartDev_ID                     0x20001114   Data          20  ___main.o(.bss)
+    Gem3_ble_powerDev_ID                     0x20001128   Data          30  ___main.o(.bss)
+    Gem3_ble_powerDev_name                   0x20001146   Data         100  ___main.o(.bss)
+    Gem3_ble_cadenceDev_ID                   0x200011aa   Data          30  ___main.o(.bss)
+    Gem3_ble_cadenceDev_name                 0x200011c8   Data         100  ___main.o(.bss)
+    Gem3_ble_heartDev_ID                     0x2000122c   Data          30  ___main.o(.bss)
+    Gem3_ble_heartDev_name                   0x2000124a   Data         100  ___main.o(.bss)
+    Gem3_serial_tx_buf                       0x200012ae   Data          40  ___main.o(.bss)
+    Gem3_serial_temp_buf                     0x200012d6   Data          30  ___main.o(.bss)
+    Gem3_serial_rx_buf                       0x200012f4   Data          60  ___main.o(.bss)
+    Gem3_serial_rx0_buf                      0x20001330   Data          60  ___main.o(.bss)
+    Gem3_serial_rx1_buf                      0x2000136c   Data          60  ___main.o(.bss)
+    Gem3                                     0x200013a8   Data         287  ___main.o(.bss)
+    Ble                                      0x200014c8   Data          22  ___main.o(.bss)
+    seg_string_buf                           0x200014de   Data          10  ___main.o(.bss)
+    seg_string_timr_buf                      0x200014e8   Data          10  ___main.o(.bss)
+    Display                                  0x200014f2   Data          50  ___main.o(.bss)
+    spd_DM_dot_level                         0x20001524   Data           9  ___main.o(.bss)
+    Key                                      0x2000152e   Data          38  ___main.o(.bss)
+    Action                                   0x20001554   Data          98  ___main.o(.bss)
+    Select                                   0x200015b6   Data          10  ___main.o(.bss)
+    inc_ad_reg_1                             0x200015c0   Data          18  ___main.o(.bss)
+    inc_table_ad                             0x200015d2   Data          54  ___main.o(.bss)
+    inc1_ad_reg_1                            0x20001608   Data         130  ___main.o(.bss)
+    IadBuf                                   0x2000168a   Data          32  ___main.o(.bss)
+    Inc                                      0x200016aa   Data          24  ___main.o(.bss)
+    Inc2                                     0x200016c2   Data          20  ___main.o(.bss)
+    t_reed_switch_rpm                        0x200016d6   Data          10  ___main.o(.bss)
+    real_rpm_raw_to_console_buf              0x200016e0   Data          34  ___main.o(.bss)
+    Speed                                    0x20001704   Data          68  ___main.o(.bss)
+    OdoTime                                  0x20001748   Data          12  ___main.o(.bss)
+    Time                                     0x20001754   Data          13  ___main.o(.bss)
+    Distance                                 0x20001764   Data          40  ___main.o(.bss)
+    PAFERS                                   0x2000178c   Data          50  ___main.o(.bss)
+    TxBuf0                                   0x200017be   Data          51  ___main.o(.bss)
+    TxBuf0_split                             0x200017f1   Data          51  ___main.o(.bss)
+    Uart0                                    0x20001824   Data          53  ___main.o(.bss)
+    Uart0_RxBuf_sig                          0x20001859   Data          51  ___main.o(.bss)
+    ValueBuf                                 0x2000188c   Data          24  ___main.o(.bss)
+    TxBuf3                                   0x200018a4   Data          30  ___main.o(.bss)
+    u3_packet_buf                            0x200018c2   Data          20  ___main.o(.bss)
+    Uart3                                    0x200018d6   Data         254  ___main.o(.bss)
+    spi_tx_data                              0x200019d4   Data         348  ___main.o(.bss)
+    spi2_tx_data                             0x20001b30   Data         348  ___main.o(.bss)
+    spi_rx_data                              0x20001c8c   Data         348  ___main.o(.bss)
+    C60335_chk_clk_cnt_buf                   0x20001de8   Data         100  ___main.o(.bss)
+    CRCTable                                 0x20001e4c   Data         256  ___main.o(.bss)
+    _m_gem3                                  0x20001f4c   Data        1424  ___main.o(.bss)
+    _ur3txQueue                              0x200024dc   Data         856  ___main.o(.bss)
+    _g3EvtQueue                              0x20002834   Data          42  ___main.o(.bss)
+    _gem3_IrqRx                              0x2000285e   Data          86  ___main.o(.bss)
+    g_u8RecData                              0x200028b4   Data          60  ___main.o(.bss)
+    __initial_sp                             0x20003100   Data           0  startup_m451series.o(STACK)
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x000002e1
+
+  Load Region LR_IROM1 (Base: 0x00000000, Size: 0x0001398c, Max: 0x00040000, ABSOLUTE)
+
+    Execution Region ER_IROM1 (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x00013534, Max: 0x00040000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x00000000   0x00000000   0x00000140   Data   RO          124    RESET               startup_m451series.o
+    0x00000140   0x00000140   0x00000000   Code   RO          476  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x00000140   0x00000140   0x00000004   Code   RO          746    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x00000144   0x00000144   0x00000004   Code   RO          749    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x00000148   0x00000148   0x00000000   Code   RO          751    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x00000148   0x00000148   0x00000000   Code   RO          753    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x00000148   0x00000148   0x00000008   Code   RO          754    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x00000150   0x00000150   0x00000000   Code   RO          756    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x00000150   0x00000150   0x00000000   Code   RO          758    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x00000150   0x00000150   0x00000004   Code   RO          747    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x00000154   0x00000154   0x00000052   Code   RO          311    .emb_text           retarget.o
+    0x000001a6   0x000001a6   0x00000002   PAD
+    0x000001a8   0x000001a8   0x00000138   Code   RO            3    .text               system_m451series.o
+    0x000002e0   0x000002e0   0x0000005c   Code   RO          125  * .text               startup_m451series.o
+    0x0000033c   0x0000033c   0x000109e4   Code   RO          132    .text               ___main.o
+    0x00010d20   0x00010d20   0x0000056c   Code   RO          284    .text               clk.o
+    0x0001128c   0x0001128c   0x000001f8   Code   RO          312    .text               retarget.o
+    0x00011484   0x00011484   0x000000d0   Code   RO          368    .text               sys.o
+    0x00011554   0x00011554   0x000003f8   Code   RO          388    .text               uart.o
+    0x0001194c   0x0001194c   0x00000ce0   Code   RO          416    .text               spi.o
+    0x0001262c   0x0001262c   0x00000024   Code   RO          477    .text               mc_w.l(memcpya.o)
+    0x00012650   0x00012650   0x00000024   Code   RO          479    .text               mc_w.l(memseta.o)
+    0x00012674   0x00012674   0x0000001a   Code   RO          481    .text               mc_w.l(memcmp.o)
+    0x0001268e   0x0001268e   0x00000062   Code   RO          762    .text               mc_w.l(uldiv.o)
+    0x000126f0   0x000126f0   0x00000024   Code   RO          775    .text               mc_w.l(init.o)
+    0x00012714   0x00012714   0x0000001e   Code   RO          777    .text               mc_w.l(llshl.o)
+    0x00012732   0x00012732   0x00000020   Code   RO          779    .text               mc_w.l(llushr.o)
+    0x00012752   0x00012752   0x00000002   PAD
+    0x00012754   0x00012754   0x00000020   Code   RO          618    i.__0printf$5       mc_w.l(printf5.o)
+    0x00012774   0x00012774   0x0000000e   Code   RO          787    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x00012782   0x00012782   0x00000002   Code   RO          788    i.__scatterload_null  mc_w.l(handlers.o)
+    0x00012784   0x00012784   0x0000000e   Code   RO          789    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x00012792   0x00012792   0x00000002   PAD
+    0x00012794   0x00012794   0x000002c0   Code   RO          625    i._printf_core      mc_w.l(printf5.o)
+    0x00012a54   0x00012a54   0x00000a90   Data   RO          134    .constdata          ___main.o
+    0x000134e4   0x000134e4   0x00000030   Data   RO          389    .constdata          uart.o
+    0x00013514   0x00013514   0x00000020   Data   RO          785    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x00013534, Size: 0x00003100, Max: 0x00008000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x00013534   0x0000002c   Data   RW            4    .data               system_m451series.o
+    0x2000002c   0x00013560   0x00000420   Data   RW          135    .data               ___main.o
+    0x2000044c   0x00013980   0x00000009   Data   RW          314    .data               retarget.o
+    0x20000455   0x00013989   0x00000003   PAD
+    0x20000458        -       0x00002498   Zero   RW          133    .bss                ___main.o
+    0x200028f0        -       0x00000010   Zero   RW          313    .bss                retarget.o
+    0x20002900        -       0x00000800   Zero   RW          122    STACK               startup_m451series.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+     68068       4436       2704       1056       9368     470821   ___main.o
+      1388         84          0          0          0       6285   clk.o
+       586        142          0          9         16     206917   retarget.o
+      3296         70          0          0          0       8714   spi.o
+        92         22        320          0       2048        880   startup_m451series.o
+       208          6          0          0          0       1970   sys.o
+       312         46          0         44          0     252849   system_m451series.o
+      1016         50         48          0          0      32532   uart.o
+
+    ----------------------------------------------------------------------
+     74968       4856       3104       1112      11432     980968   Object Totals
+         0          0         32          0          0          0   (incl. Generated)
+         2          0          0          3          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         0          0          0          0          0          0   entry.o
+         0          0          0          0          0          0   entry10a.o
+         0          0          0          0          0          0   entry11a.o
+         8          4          0          0          0          0   entry2.o
+         4          0          0          0          0          0   entry5.o
+         0          0          0          0          0          0   entry7b.o
+         0          0          0          0          0          0   entry8b.o
+         8          4          0          0          0          0   entry9a.o
+        30          0          0          0          0          0   handlers.o
+        36          8          0          0          0         68   init.o
+        30          0          0          0          0         68   llshl.o
+        32          0          0          0          0         68   llushr.o
+        26          0          0          0          0         80   memcmp.o
+        36          0          0          0          0         68   memcpya.o
+        36          0          0          0          0        108   memseta.o
+       736         56          0          0          0        184   printf5.o
+        98          0          0          0          0         92   uldiv.o
+
+    ----------------------------------------------------------------------
+      1084         72          0          0          0        736   Library Totals
+         4          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+      1080         72          0          0          0        736   mc_w.l
+
+    ----------------------------------------------------------------------
+      1084         72          0          0          0        736   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+     76052       4928       3104       1112      11432     979196   Grand Totals
+     76052       4928       3104       1112      11432     979196   ELF Image Totals
+     76052       4928       3104       1112          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                79156 (  77.30kB)
+    Total RW  Size (RW Data + ZI Data)             12544 (  12.25kB)
+    Total ROM Size (Code + RO Data + RW Data)      80268 (  78.39kB)
+
+==============================================================================
+

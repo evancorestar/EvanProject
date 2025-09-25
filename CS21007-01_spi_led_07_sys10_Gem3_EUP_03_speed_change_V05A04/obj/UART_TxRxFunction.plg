@@ -1,0 +1,47 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Project:</h2>
+D:\project\Dyaco\comm_treadmill\code\¶q²£\CS26002-01_V12_A03_20180307\UART_TxRxFunction_1.uvproj
+Project File Date:  02/24/2016
+
+<h2>Output:</h2>
+Rebuild target 'UART_TxRxFunction'
+creating preprocessor file for system_M451Series.c...
+compiling system_M451Series.c...
+assembling startup_M451Series.s...
+creating preprocessor file for ___Main.c...
+compiling ___Main.c...
+SRC/CS_Main.c(1999): warning:  #177-D: label "L_not_key_wakeup" was declared but never referenced
+SRC/CS_Keyboard.c(500): warning:  #111-D: statement is unreachable
+SRC/CS_Keyboard.c(573): warning:  #111-D: statement is unreachable
+SRC/CS_Spd_Inc.c(10): warning:  #177-D: variable "speed_temp" was declared but never referenced
+SRC/CS_Spd_Inc.c(10): warning:  #177-D: variable "speed_temp1" was declared but never referenced
+SRC/CS_TestMode.c(774): warning:  #177-D: variable "complement3" was declared but never referenced
+SRC/CS_TestMode.c(959): warning:  #177-D: variable "i" was declared but never referenced
+SRC/CS_TestMode.c(2248): warning:  #177-D: variable "i_temp" was declared but never referenced
+SRC/CS_TestMode.c(2453): warning:  #177-D: variable "index" was declared but never referenced
+SRC/CS_TestMode.c(2453): warning:  #177-D: variable "i" was declared but never referenced
+SRC/CS_TestMode.c(2535): warning:  #177-D: variable "tmp16" was declared but never referenced
+SRC/CS_TestMode.c(2535): warning:  #177-D: variable "i" was declared but never referenced
+SRC/CS_TestMode.c(2536): warning:  #177-D: variable "SpdMax" was declared but never referenced
+SRC/CS_TestMode.c(2536): warning:  #177-D: variable "SpdMin" was declared but never referenced
+SRC/CS_UART_CSBT.c(1017): warning:  #177-D: variable "Len" was declared but never referenced
+SRC/CS_UART_CSBT.c(1017): warning:  #177-D: variable "m" was declared but never referenced
+SRC/CS_UART_CSBT.c(1018): warning:  #177-D: variable "cmd" was declared but never referenced
+SRC/CS_UART_CSBT.c(1019): warning:  #177-D: variable "_temp16" was declared but never referenced
+creating preprocessor file for clk.c...
+compiling clk.c...
+creating preprocessor file for retarget.c...
+compiling retarget.c...
+creating preprocessor file for sys.c...
+compiling sys.c...
+creating preprocessor file for uart.c...
+compiling uart.c...
+linking...
+.\obj\UART_TxRxFunction.axf: Warning: L6340W: options first and last are ignored for link type of scattered
+Program Size: Code=95928 RO-data=11592 RW-data=912 ZI-data=2152  
+After Build - User command #1: fromelf --bin ".\obj\UART_TxRxFunction.axf" --output ".\obj\UART_TxRxFunction.bin"
+After Build - User command #2: fromelf --text -c ".\obj\UART_TxRxFunction.axf" --output ".\obj\UART_TxRxFunction.txt"
+".\obj\UART_TxRxFunction.axf" - 0 Errors, 19 Warning(s).

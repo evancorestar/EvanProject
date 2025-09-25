@@ -1,0 +1,114 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000                 AREA             |.text|, CODE, READONLY
+    2 00000000         
+    3 00000000                 EXPORT           IEC60730_PartRamMarchC_WOM
+    4 00000000                 IMPORT           IEC60730_FullRamMarchC_WOM
+    5 00000000                 IMPORT           RAMStartAddr
+    6 00000000                 IMPORT           RAMEndAddr
+    7 00000000         
+    8 00000000         
+    9 00000000         ;DF: ARTISAN 1
+   10 00000000         
+   11 00000000         ;*******************************************************
+                       ************************
+   12 00000000         ; Function Name  : IEC60730_PartRamMarchC_WOM
+   13 00000000         ; Description    : Partial RAM MarchC test for runtime
+   14 00000000         ; Input          : R0 .. RAM begin (first address to che
+                       ck), 
+   15 00000000         ;                  R1 .. RAM end (last address to check)
+                       
+   16 00000000         ;                  R2 .. Background pattern
+   17 00000000         ; Local          : R3 .. Inverted background pattern
+   18 00000000         ;                  R4 .. keeps test result status
+   19 00000000         ;                  R5  .. pointer to RAM
+   20 00000000         ;                  R6  .. content RAM to compare
+   21 00000000         ; Return         : TEST_SUCCESSFULL (=1)
+   22 00000000         ; WARNING        : The test range of SRAM cannot inclde 
+                       stack, otherwise may 
+   23 00000000         ;       resut in unpredicted condition encounterred.
+   24 00000000         ;*******************************************************
+                       ************************/
+   25 00000000         IEC60730_PartRamMarchC_WOM
+   26 00000000         
+   27 00000000 B4FE            PUSH             {R1-R7}
+   28 00000002 4670            MOV              R0, R14
+   29 00000004 B401            PUSH             {R0}        ; save R14 (LR) reg
+                                                            ister
+   30 00000006 F7FF FFFE       BL               IEC60730_FullRamMarchC_WOM
+   31 0000000A BC01            POP              {R0}
+   32 0000000C 4686            MOV              R14, R0     ; restore R14 (LR) 
+                                                            register
+   33 0000000E 1C20            MOV              R0, R4      ; pass test result 
+                                                            to R0
+   34 00000010 BCFE            POP              {R1-R7}
+   35 00000012 4770            BX               LR          ; return to the cal
+                                                            ler
+   36 00000014         
+   37 00000014 BF00            NOP
+   38 00000016                 END
+Command Line: --16 --debug --xref --diag_suppress=9931 --cpu=Cortex-M4.fp.sp --
+apcs=interwork --depend=.\obj\cs_ram_machc_wom_test_runtime.d -o.\obj\cs_ram_ma
+chc_wom_test_runtime.o -IC:\Users\atiam\AppData\Local\Keil_v5\ARM\RV31\INC -IC:
+\Users\atiam\AppData\Local\Keil_v5\ARM\CMSIS\Include --predefine="__MICROLIB SE
+TA 1" --predefine="__UVISION_VERSION SETA 540" --list=.\lst\cs_ram_machc_wom_te
+st_runtime.lst IEC60730\CS_ram_machc_wom_test_runtime.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+.text 00000000
+
+Symbol: .text
+   Definitions
+      At line 1 in file IEC60730\CS_ram_machc_wom_test_runtime.s
+   Uses
+      None
+Comment: .text unused
+IEC60730_PartRamMarchC_WOM 00000000
+
+Symbol: IEC60730_PartRamMarchC_WOM
+   Definitions
+      At line 25 in file IEC60730\CS_ram_machc_wom_test_runtime.s
+   Uses
+      At line 3 in file IEC60730\CS_ram_machc_wom_test_runtime.s
+Comment: IEC60730_PartRamMarchC_WOM used once
+2 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+External symbols
+
+IEC60730_FullRamMarchC_WOM 00000000
+
+Symbol: IEC60730_FullRamMarchC_WOM
+   Definitions
+      At line 4 in file IEC60730\CS_ram_machc_wom_test_runtime.s
+   Uses
+      At line 30 in file IEC60730\CS_ram_machc_wom_test_runtime.s
+Comment: IEC60730_FullRamMarchC_WOM used once
+RAMEndAddr 00000000
+
+Symbol: RAMEndAddr
+   Definitions
+      At line 6 in file IEC60730\CS_ram_machc_wom_test_runtime.s
+   Uses
+      None
+Comment: RAMEndAddr unused
+RAMStartAddr 00000000
+
+Symbol: RAMStartAddr
+   Definitions
+      At line 5 in file IEC60730\CS_ram_machc_wom_test_runtime.s
+   Uses
+      None
+Comment: RAMStartAddr unused
+3 symbols
+338 symbols in table

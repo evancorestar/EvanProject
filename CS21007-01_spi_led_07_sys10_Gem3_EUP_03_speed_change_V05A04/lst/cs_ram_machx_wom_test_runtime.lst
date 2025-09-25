@@ -1,0 +1,458 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000                 AREA             |.text|, CODE, READONLY
+    2 00000000                 THUMB
+    3 00000000                 EXPORT           IEC60730_FullRamMarchX_WOM_2
+    4 00000000                 IMPORT           safety_test2_RAM_start_addr
+    5 00000000                 IMPORT           safety_test2_RAM_end_addr
+    6 00000000         
+    7 00000000         
+    8 00000000         ;DF: ARTISAN 1
+    9 00000000         
+   10 00000000         ;*******************************************************
+                       ************************
+   11 00000000         ; Function Name  : IEC60730_FullRamMarchX_WOM_2
+   12 00000000         ; Description    : Full RAM MarchX test for start-up
+   13 00000000         ; Input          : R0 .. RAM begin (first address to che
+                       ck), 
+   14 00000000         ;                  R1 .. RAM end (last address to check)
+                       
+   15 00000000         ;                  R2 .. Background pattern
+   16 00000000         ; Local          : R3 .. Inverted background pattern
+   17 00000000         ;                  R4 .. keeps test result status
+   18 00000000         ;                  R5 .. pointer to RAM
+   19 00000000         ;                  R6 .. content RAM to compare
+   20 00000000         ;                  R7 .. keep R4
+   21 00000000         ; Return         : TEST_SUCCESSFULL (=1)
+   22 00000000         ; WARNING        : All the RAM area including stack is d
+                       estroyed during this test
+   23 00000000         ;*******************************************************
+                       ************************/
+   24 00000000         IEC60730_FullRamMarchX_WOM_2
+   25 00000000         
+   26 00000000 4A47            LDR              R2, =safety_test2_RAM_start_add
+r
+   27 00000002 4B48            LDR              R3, =safety_test2_RAM_end_addr
+   28 00000004 F8DF 8118       LDR              R8, =safety_test2_RAM_start_add
+r
+   29 00000008 F8DF 9118       LDR              R9, =safety_test2_RAM_end_addr
+   30 0000000C 6810            LDR              R0, [R2,#+0]
+   31 0000000E F8D2 A000       LDR              R10, [R2,#+0]
+   32 00000012 6819            LDR              R1, [R3,#+0]
+   33 00000014 F04F 0200       LDR              R2, =0x00
+   34 00000018 4627            MOV              R7, R4      ; save R4 to R7 
+   35 0000001A         
+   36 0000001A 2401            MOVS             R4, #0x1    ; Test success stat
+                                                            us by default
+   37 0000001C         
+   38 0000001C 0013            MOVS             R3, R2      ; setup inverted ba
+                                                            ckground pattern
+   39 0000001E 425B            RSBS             R3, R3, #0
+   40 00000020 1E5B            SUBS             R3, R3, #1
+   41 00000022         
+   42 00000022         ;**************************************************
+   43 00000022         ; WOM test
+   44 00000022         ;**************************************************
+   45 00000022         ; *** inter-word march test ***
+   46 00000022         
+   47 00000022         ; *** Step 1 *** 
+   48 00000022         ; Write background pattern with addresses increasing
+   49 00000022 0005            MOVS             R5, R0
+   50 00000024         __FULL_WOM_1_LOOP
+
+
+
+ARM Macro Assembler    Page 2 
+
+
+   51 00000024 428D            CMP              R5, R1
+   52 00000026 D802            BHI              __FULL_WOM_STEP_2
+   53 00000028 602A            STR              R2, [R5,#+0]
+   54 0000002A 1D2D            ADDS             R5, R5, #+4
+   55 0000002C E7FA            B                __FULL_WOM_1_LOOP
+   56 0000002E         
+   57 0000002E         ; *** Step 2 ***
+   58 0000002E         ; Verify background and write inverted background with a
+                       ddresses increasing
+   59 0000002E         __FULL_WOM_STEP_2
+   60 0000002E 0005            MOVS             R5, R0
+   61 00000030         __FULL_WOM_2_LOOP
+   62 00000030 428D            CMP              R5, R1
+   63 00000032 D811            BHI              __FULL_WOM_STEP_5
+   64 00000034 682E            LDR              R6, [R5,#+0]
+   65 00000036 4296            CMP              R6, R2
+   66 00000038 D12C            BNE              __FULL_WOM_ERR
+   67 0000003A 602B            STR              R3, [R5,#+0]
+   68 0000003C 686E            LDR              R6, [R5,#+4]
+   69 0000003E 4296            CMP              R6, R2
+   70 00000040 D128            BNE              __FULL_WOM_ERR
+   71 00000042 606B            STR              R3, [R5,#+4]
+   72 00000044         ; IF :DEF:ARTISAN
+   73 00000044 68EE            LDR              R6, [R5,#+12]
+   74 00000046 4296            CMP              R6, R2
+   75 00000048 D124            BNE              __FULL_WOM_ERR
+   76 0000004A 60EB            STR              R3, [R5,#+12]
+   77 0000004C 68AE            LDR              R6, [R5,#+8]
+   78 0000004E 4296            CMP              R6, R2
+   79 00000050 D120            BNE              __FULL_WOM_ERR
+   80 00000052 60AB            STR              R3, [R5,#+8]
+   81 00000054         ; ELSE
+   82 00000054         ;  LDR R6, [R5,#+8]
+   83 00000054         ;  CMP  R6, R2
+   84 00000054         ;  BNE  __FULL_WOM_ERR
+   85 00000054         ;  STR   R3, [R5,#+8]
+   86 00000054         ;  LDR   R6, [R5,#+12]
+   87 00000054         ;  CMP   R6, R2
+   88 00000054         ;  BNE   __FULL_WOM_ERR
+   89 00000054         ;  STR   R3, [R5,#+12]
+   90 00000054         ; ENDIF
+   91 00000054 3510            ADDS             R5, R5, #+16
+   92 00000056 E7EB            B                __FULL_WOM_2_LOOP
+   93 00000058         
+   94 00000058         ; *** Step 5 ***
+   95 00000058         ; Verify inverted background and write background with a
+                       ddresses decreasing 
+   96 00000058         __FULL_WOM_STEP_5
+   97 00000058 000D            MOVS             R5, R1
+   98 0000005A 3D0F            SUBS             R5, R5, #+15
+   99 0000005C         __FULL_WOM_5_LOOP
+  100 0000005C 4285            CMP              R5, R0
+  101 0000005E D311            BLO              __FULL_WOM_STEP_6
+  102 00000060         ; IF :DEF:ARTISAN
+  103 00000060 68AE            LDR              R6, [R5,#+8]
+  104 00000062 429E            CMP              R6, R3
+  105 00000064 D116            BNE              __FULL_WOM_ERR
+  106 00000066 60AA            STR              R2, [R5,#+8]
+  107 00000068 68EE            LDR              R6, [R5,#+12]
+
+
+
+ARM Macro Assembler    Page 3 
+
+
+  108 0000006A 429E            CMP              R6, R3
+  109 0000006C D112            BNE              __FULL_WOM_ERR
+  110 0000006E 60EA            STR              R2, [R5,#+12]
+  111 00000070         ; ELSE
+  112 00000070         ;  LDR   R6, [R5,#+12]
+  113 00000070         ;  CMP   R6, R3
+  114 00000070         ;  BNE   __FULL_WOM_ERR
+  115 00000070         ;  STR   R2, [R5,#+12]
+  116 00000070         ;  LDR   R6, [R5,#+8]
+  117 00000070         ;  CMP   R6, R3
+  118 00000070         ;  BNE   __FULL_WOM_ERR
+  119 00000070         ;  STR   R2, [R5,#+8]
+  120 00000070         ; ENDIF
+  121 00000070 686E            LDR              R6, [R5,#+4]
+  122 00000072 429E            CMP              R6, R3
+  123 00000074 D10E            BNE              __FULL_WOM_ERR
+  124 00000076 606A            STR              R2, [R5,#+4]
+  125 00000078 682E            LDR              R6, [R5,#+0]
+  126 0000007A 429E            CMP              R6, R3
+  127 0000007C D10A            BNE              __FULL_WOM_ERR
+  128 0000007E 602A            STR              R2, [R5,#+0]
+  129 00000080 3D10            SUBS             R5, R5, #+16
+  130 00000082 E7EB            B                __FULL_WOM_5_LOOP
+  131 00000084         
+  132 00000084         ; *** Step 6 ***
+  133 00000084         ; Verify background with addresses increasing
+  134 00000084         __FULL_WOM_STEP_6
+  135 00000084 0005            MOVS             R5, R0
+  136 00000086         __FULL_WOM_6_LOOP
+  137 00000086 428D            CMP              R5, R1
+  138 00000088 D812            BHI              __FULL_WOM_STEP_7
+  139 0000008A 682E            LDR              R6, [R5,#+0]
+  140 0000008C 4296            CMP              R6, R2
+  141 0000008E D101            BNE              __FULL_WOM_ERR
+  142 00000090 1D2D            ADDS             R5, R5, #+4
+  143 00000092 E7F8            B                __FULL_WOM_6_LOOP
+  144 00000094         
+  145 00000094         __FULL_WOM_ERR
+  146 00000094 2400            MOVS             R4, #0      ; error result
+  147 00000096         
+  148 00000096         __FULL_WOM_RET
+  149 00000096 4620            MOV              R0, R4      ; store test result
+                                                             to R0
+  150 00000098 463C            MOV              R4, R7      ; restore R4 from R
+                                                            7
+  151 0000009A F8C8 A000       STR              R10, [R8,#+0]
+  152 0000009E F8C9 1000       STR              R1, [R9,#+0]
+  153 000000A2 F04F 0800       LDR              R8, =0
+  154 000000A6 F04F 0900       LDR              R9, =0
+  155 000000AA F04F 0A00       LDR              R10, =0
+  156 000000AE 4770            BX               LR          ; return to the cal
+                                                            ler
+  157 000000B0         
+  158 000000B0         ;**************************************************
+  159 000000B0         ; WOM test
+  160 000000B0         ;**************************************************
+  161 000000B0         ; *** intra-word march test ***
+  162 000000B0         ; 1. write 0x5555-5555
+  163 000000B0         ; 2. write 0xAAAA-AAAA
+
+
+
+ARM Macro Assembler    Page 4 
+
+
+  164 000000B0         ; 3. verify 0xAAAA-AAAA
+  165 000000B0         ; 4. write 0x5555-55555
+  166 000000B0         ; 5. verify 0x5555-55555
+  167 000000B0         
+  168 000000B0         __FULL_WOM_STEP_7
+  169 000000B0 F04F 32AA       LDR              R2, =0xAAAAAAAA
+  170 000000B4 F04F 3355       LDR              R3, =0x55555555
+  171 000000B8 0005            MOVS             R5, R0
+  172 000000BA         __FULL_WOM_7_LOOP
+  173 000000BA 428D            CMP              R5, R1
+  174 000000BC D8EB            BHI              __FULL_WOM_RET
+  175 000000BE 602B            STR              R3, [R5,#+0]
+  176 000000C0 602A            STR              R2, [R5,#+0]
+  177 000000C2 682E            LDR              R6, [R5,#+0]
+  178 000000C4 4296            CMP              R6, R2
+  179 000000C6 D1E5            BNE              __FULL_WOM_ERR
+  180 000000C8 602B            STR              R3, [R5,#+0]
+  181 000000CA 682E            LDR              R6, [R5,#+0]
+  182 000000CC 429E            CMP              R6, R3
+  183 000000CE D1E1            BNE              __FULL_WOM_ERR
+  184 000000D0 606B            STR              R3, [R5,#+4]
+  185 000000D2 606A            STR              R2, [R5,#+4]
+  186 000000D4 686E            LDR              R6, [R5,#+4]
+  187 000000D6 4296            CMP              R6, R2
+  188 000000D8 D1DC            BNE              __FULL_WOM_ERR
+  189 000000DA 606B            STR              R3, [R5,#+4]
+  190 000000DC 686E            LDR              R6, [R5,#+4]
+  191 000000DE 429E            CMP              R6, R3
+  192 000000E0 D1D8            BNE              __FULL_WOM_ERR
+  193 000000E2         ; IF :DEF:ARTISAN 
+  194 000000E2 60EB            STR              R3, [R5,#+12]
+  195 000000E4 60EA            STR              R2, [R5,#+12]
+  196 000000E6 68EE            LDR              R6, [R5,#+12]
+  197 000000E8 4296            CMP              R6, R2
+  198 000000EA D1D3            BNE              __FULL_WOM_ERR
+  199 000000EC 60EB            STR              R3, [R5,#+12]
+  200 000000EE 68EE            LDR              R6, [R5,#+12]
+  201 000000F0 429E            CMP              R6, R3
+  202 000000F2 D1CF            BNE              __FULL_WOM_ERR
+  203 000000F4 60AB            STR              R3, [R5,#+8]
+  204 000000F6 60AA            STR              R2, [R5,#+8]
+  205 000000F8 68AE            LDR              R6, [R5,#+8]
+  206 000000FA 4296            CMP              R6, R2
+  207 000000FC D1CA            BNE              __FULL_WOM_ERR
+  208 000000FE 60AB            STR              R3, [R5,#+8]
+  209 00000100 68AE            LDR              R6, [R5,#+8]
+  210 00000102 429E            CMP              R6, R3
+  211 00000104 D1C6            BNE              __FULL_WOM_ERR
+  212 00000106         ; ELSE
+  213 00000106         ; STR    R3, [R5,#+8]
+  214 00000106         ; STR    R2, [R5,#+8]
+  215 00000106         ; LDR    R6, [R5,#+8]
+  216 00000106         ; CMP    R6, R2
+  217 00000106         ; BNE    __FULL_WOM_ERR
+  218 00000106         ; STR    R3, [R5,#+8]
+  219 00000106         ; LDR    R6, [R5,#+8]
+  220 00000106         ; CMP    R6, R3
+  221 00000106         ; BNE    __FULL_WOM_ERR
+  222 00000106         ; STR    R3, [R5,#+12]
+
+
+
+ARM Macro Assembler    Page 5 
+
+
+  223 00000106         ; STR    R2, [R5,#+12]
+  224 00000106         ; LDR    R6, [R5,#+12]
+  225 00000106         ; CMP    R6, R2
+  226 00000106         ; BNE    __FULL_WOM_ERR
+  227 00000106         ; STR    R3, [R5,#+12]
+  228 00000106         ; LDR    R6, [R5,#+12]
+  229 00000106         ; CMP    R6, R3
+  230 00000106         ; BNE    __FULL_WOM_ERR
+  231 00000106 3510            ADDS             R5, R5, #+16
+  232 00000108 E7D7            B                __FULL_WOM_7_LOOP
+  233 0000010A         
+  234 0000010A F8C8 A000       STR              R10, [R8,#+0]
+  235 0000010E F8C9 1000       STR              R1, [R9,#+0]
+  236 00000112 F04F 0800       LDR              R8, =0
+  237 00000116 F04F 0900       LDR              R9, =0
+  238 0000011A F04F 0A00       LDR              R10, =0
+  239 0000011E BF00            NOP
+  240 00000120         
+  241 00000120                 END
+              00000000 
+              00000000 
+Command Line: --16 --debug --xref --diag_suppress=9931 --cpu=Cortex-M4.fp.sp --
+apcs=interwork --depend=.\obj\cs_ram_machx_wom_test_runtime.d -o.\obj\cs_ram_ma
+chx_wom_test_runtime.o -IC:\Users\atiam\AppData\Local\Keil_v5\ARM\RV31\INC -IC:
+\Users\atiam\AppData\Local\Keil_v5\ARM\CMSIS\Include --predefine="__MICROLIB SE
+TA 1" --predefine="__UVISION_VERSION SETA 540" --list=.\lst\cs_ram_machx_wom_te
+st_runtime.lst IEC60730\CS_ram_machx_wom_test_runtime.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+.text 00000000
+
+Symbol: .text
+   Definitions
+      At line 1 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      None
+Comment: .text unused
+IEC60730_FullRamMarchX_WOM_2 00000000
+
+Symbol: IEC60730_FullRamMarchX_WOM_2
+   Definitions
+      At line 24 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 3 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: IEC60730_FullRamMarchX_WOM_2 used once
+__FULL_WOM_1_LOOP 00000024
+
+Symbol: __FULL_WOM_1_LOOP
+   Definitions
+      At line 50 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 55 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: __FULL_WOM_1_LOOP used once
+__FULL_WOM_2_LOOP 00000030
+
+Symbol: __FULL_WOM_2_LOOP
+   Definitions
+      At line 61 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 92 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: __FULL_WOM_2_LOOP used once
+__FULL_WOM_5_LOOP 0000005C
+
+Symbol: __FULL_WOM_5_LOOP
+   Definitions
+      At line 99 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 130 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: __FULL_WOM_5_LOOP used once
+__FULL_WOM_6_LOOP 00000086
+
+Symbol: __FULL_WOM_6_LOOP
+   Definitions
+      At line 136 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 143 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: __FULL_WOM_6_LOOP used once
+__FULL_WOM_7_LOOP 000000BA
+
+Symbol: __FULL_WOM_7_LOOP
+   Definitions
+      At line 172 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 232 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: __FULL_WOM_7_LOOP used once
+__FULL_WOM_ERR 00000094
+
+Symbol: __FULL_WOM_ERR
+
+
+
+ARM Macro Assembler    Page 2 Alphabetic symbol ordering
+Relocatable symbols
+
+   Definitions
+      At line 145 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 66 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 70 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 75 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 79 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 105 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 109 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 123 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 127 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 141 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 179 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 183 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 188 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 192 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 198 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 202 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 207 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 211 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+
+__FULL_WOM_RET 00000096
+
+Symbol: __FULL_WOM_RET
+   Definitions
+      At line 148 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 174 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: __FULL_WOM_RET used once
+__FULL_WOM_STEP_2 0000002E
+
+Symbol: __FULL_WOM_STEP_2
+   Definitions
+      At line 59 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 52 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: __FULL_WOM_STEP_2 used once
+__FULL_WOM_STEP_5 00000058
+
+Symbol: __FULL_WOM_STEP_5
+   Definitions
+      At line 96 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 63 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: __FULL_WOM_STEP_5 used once
+__FULL_WOM_STEP_6 00000084
+
+Symbol: __FULL_WOM_STEP_6
+   Definitions
+      At line 134 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 101 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: __FULL_WOM_STEP_6 used once
+__FULL_WOM_STEP_7 000000B0
+
+Symbol: __FULL_WOM_STEP_7
+   Definitions
+      At line 168 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+
+
+
+ARM Macro Assembler    Page 3 Alphabetic symbol ordering
+Relocatable symbols
+
+      At line 138 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+Comment: __FULL_WOM_STEP_7 used once
+13 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+External symbols
+
+safety_test2_RAM_end_addr 00000000
+
+Symbol: safety_test2_RAM_end_addr
+   Definitions
+      At line 5 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 27 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 29 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+
+safety_test2_RAM_start_addr 00000000
+
+Symbol: safety_test2_RAM_start_addr
+   Definitions
+      At line 4 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+   Uses
+      At line 26 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+      At line 28 in file IEC60730\CS_ram_machx_wom_test_runtime.s
+
+2 symbols
+350 symbols in table
